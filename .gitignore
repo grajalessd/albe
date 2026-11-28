@@ -1,0 +1,6 @@
+﻿# Notas internas: se quedan solo en el computador
+CLAUDE.md
+.claude/
+.impeccable/
+img/src/
+.DS_Store

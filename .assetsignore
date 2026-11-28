@@ -1,0 +1,13 @@
+﻿.git
+.gitignore
+.gitattributes
+.assetsignore
+wrangler.jsonc
+CLAUDE.md
+PRODUCT.md
+DESIGN.md
+.claude
+.impeccable
+img/src
+.DS_Store
+node_modules
