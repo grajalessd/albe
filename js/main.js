@@ -31,7 +31,7 @@
     'skip': 'Skip to content',
     'nav.about': 'About me', 'nav.services': 'Services', 'nav.process': 'Process', 'nav.contact': 'Contact',
     'menu.open': 'Open menu',
-    'rail.label': 'Your journey', 'map.label': 'Sections', 'map.hint': 'Choose where to fly', 'map.1': 'Who I am and how I think', 'map.2': 'Branding, rebranding and more', 'map.3': 'Five stages, one brand', 'map.4': 'Step by step, with you', 'map.5': 'Let’s talk about your brand', 'back': 'Back to the sky', 'next': 'Next', 'rail.home': 'Home', 'rail.manifest': 'The idea', 'rail.method': 'How we work',
+    'rail.label': 'Your journey', 'map.label': 'Sections', 'map.hint': 'Where would you like to start?', 'map.1': 'Who’s behind your brand', 'map.2': 'What I can do for your brand', 'map.3': 'The five stages of your brand', 'map.4': 'Meetings, progress and delivery', 'map.5': 'Message me on WhatsApp', 'back': 'Back', 'about.alt': 'Albe, social communicator and creator of ALBE', 'next': 'Next', 'rail.home': 'Home', 'rail.manifest': 'The idea', 'rail.method': 'How we work',
     'hero.title': 'Brands with personality, from the first idea to a full&nbsp;identity.',
     'hero.cta': 'Tell me about your brand',
     'manifest': 'A pretty logo is not enough. First I understand what your brand needs to <em>say</em>; then I give it&nbsp;shape.',
@@ -92,6 +92,10 @@
       var k = el.dataset.i18nAria;
       el.setAttribute('aria-label', lang === 'en' && EN[k] ? EN[k] : el.dataset.esAria);
     });
+    $$('[data-i18n-alt]').forEach(function (el) {
+      if (el.dataset.esAlt == null) el.dataset.esAlt = el.getAttribute('alt') || '';
+      el.setAttribute('alt', lang === 'en' && EN[el.dataset.i18nAlt] ? EN[el.dataset.i18nAlt] : el.dataset.esAlt);
+    });
     $$('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(WA_MSG[lang][a.dataset.wa] || WA_MSG[lang].contact); });
     document.title = META[lang].title;
     var md = $('meta[name="description"]'); if (md) md.setAttribute('content', META[lang].desc);
@@ -113,7 +117,7 @@
 
   /* ================= burbujas que se eligen (servicios y etapas) ================= */
   $$('[data-pick]').forEach(function (box) {
-    var btns = $$('.orb', box), items = $$('.pick__item', box);
+    var btns = $$('.tab', box), items = $$('.pick__item', box);
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
         var i = +b.dataset.i;
@@ -135,27 +139,12 @@
   }
 
   /* ================= menú ================= */
-  var top = $('.top'), menu = $('#menu'), burger = $('.burger');
-  function setMenu(open) {
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? (lang === 'en' ? 'Close menu' : 'Cerrar menú') : (lang === 'en' ? 'Open menu' : 'Abrir menú'));
-    if (open) {
-      menu.hidden = false;
-      requestAnimationFrame(function () { menu.classList.add('is-open'); });
-      root.style.overflow = 'hidden';
-    } else {
-      menu.classList.remove('is-open');
-      root.style.overflow = '';
-      setTimeout(function () { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 900);
-    }
-  }
-  burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
+  var top = $('.top');
 
   /* ================= el vuelo: mapa del cielo → nube elegida ================= */
   var sky = window.ALBESky ? new ALBESky($('.sky')) : null;
   var views = $$('.st').map(function (el) {
-    return { el: el, id: el.id, stage: $('.st__stage', el), panel: $('.cloud, .hero', el), hero: el.classList.contains('st--hero') };
+    return { el: el, id: el.id, stage: $('.st__stage', el), panel: $('.view, .hero', el), hero: el.classList.contains('st--hero') };
   });
   var rail = $('.rail'), railLis = $$('.rail__stops li'), navLinks = $$('.top__nav a');
   var NAMES = { 'sobre-mi': 'nav.about', 'servicios': 'nav.services', 'proceso': 'nav.process', 'juntos': 'rail.method', 'contacto': 'nav.contact' };
@@ -164,17 +153,15 @@
   // cada nube: contenido desplazable + pie con "volver al cielo" y "siguiente"
   views.forEach(function (v, i) {
     if (v.hero) return;
-    var body = document.createElement('div'); body.className = 'cloud__body';
-    $$(':scope > :not(.cloud__crown)', v.panel).forEach(function (n) { body.appendChild(n); });
-    v.panel.appendChild(body);
-    var foot = document.createElement('div'); foot.className = 'cloud__foot';
-    var html = '<button class="back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Volver al cielo</span></button>';
+    var foot = document.createElement('div'); foot.className = 'view__foot'; foot.setAttribute('data-r', '');
+    var html = '<button class="back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Volver</span></button>';
     var nx = views[i + 1];
     if (nx) html += '<a class="next" href="#' + nx.id + '"><span><span class="next__w"><span data-i18n="next">Siguiente</span>: </span><b data-i18n="' + NAMES[nx.id] + '">' + ES_NAMES[nx.id] + '</b></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
     foot.innerHTML = html;
     v.panel.appendChild(foot);
     var h = $('h2', v.panel); if (h) h.setAttribute('tabindex', '-1');
   });
+  views.forEach(function (v) { $$('[data-r]', v.panel).forEach(function (el, n) { el.style.setProperty('--i', n); }); });
   applyLang();
   railLis.forEach(function (li, j) { li.style.setProperty('--at', (j / (railLis.length - 1)).toFixed(4)); });
 
@@ -183,6 +170,8 @@
   function mark(i) {
     rail.style.setProperty('--p', (i / (views.length - 1)).toFixed(4));
     root.classList.toggle('at-home', i === 0);
+    root.classList.toggle('in-view', i > 0);
+    if (sky) sky.quiet = i > 0;
     railLis.forEach(function (li, n) { li.classList.toggle('is-here', n === i); li.classList.toggle('is-passed', n < i); });
     navLinks.forEach(function (a) { a.classList.toggle('is-here', a.getAttribute('href') === '#' + views[i].id); });
     top.classList.toggle('is-solid', fly ? i > 0 : scrollY > 30);
@@ -215,7 +204,7 @@
         if (!o.instant) { ps.classList.add('is-out'); setTimeout(function () { ps.classList.remove('is-out'); }, 380); }
       }
       if (!o.instant && !reduce) { camFrom = cam; camTo = cam + 5.5; t0 = performance.now(); }
-      var body = $('.cloud__body', v.panel); if (body) body.scrollTop = 0;
+      v.stage.scrollTop = 0;
       if (o.focus) setTimeout(function () { var h = $('h2', v.panel); if (h) h.focus({ preventScroll: true }); }, DUR);
     } else if (!o.instant) {
       var y = v.hero ? 0 : v.el.offsetTop - (top.offsetHeight || 0);
@@ -233,12 +222,11 @@
     var i = indexOf(a.getAttribute('href').slice(1));
     if (i < 0) return;
     e.preventDefault();
-    if (menu.classList.contains('is-open')) setMenu(false);
     show(i, { push: true, origin: a.classList.contains('mapc') ? a : null, focus: e.detail === 0 });
   });
   addEventListener('popstate', function () { show(Math.max(0, indexOf(location.hash.slice(1)))); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && fly && cur > 0 && !menu.classList.contains('is-open')) show(0, { push: true });
+    if (e.key === 'Escape' && fly && cur > 0) show(0, { push: true });
   });
   if (!fly) addEventListener('scroll', function () {
     var n = 0;

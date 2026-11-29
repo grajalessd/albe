@@ -186,7 +186,9 @@
     // la nube grande de cada apartado: se acerca, se abre en dos y la atravesamos
     for (var c = 0; c < clouds.length; c++) this.bigCloud(clouds[c], t, hy);
 
-    // burbujas de la marca flotando cerca
+    // burbujas de la marca flotando cerca (se retiran cuando se lee un apartado)
+    this.q = (this.q || 0) + ((this.quiet ? 1 : 0) - (this.q || 0)) * .08;
+    var keep = 1 - this.q;
     for (i = 0; i < this.bubbles.length; i++) {
       p = this.bubbles[i];
       zr = ((p.z0 - cam * .9) % R + R) % R + .4;
@@ -196,7 +198,8 @@
       var sb = p.s * kb;
       var bx = w / 2 + (p.x - camX) * kb + Math.sin(t * .5 + p.ph) * 6;
       var by = hy - (p.y + Math.sin(t * .4 + p.ph) * .05 - camY) * kb;
-      g.globalAlpha = ab * .9;
+      if (keep < .02) continue;
+      g.globalAlpha = ab * .9 * keep;
       g.drawImage(this.bubbleImg[p.sage], bx - sb, by - sb, sb * 2, sb * 2);
     }
     g.globalAlpha = 1;
