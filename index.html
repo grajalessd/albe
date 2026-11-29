@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ALBE · Branding, identidad visual y comunicación de marca</title>
   <meta name="description" content="ALBE es la marca personal de Albe, comunicador social y periodista. Branding, rebranding, identidad visual y comunicación de marca construidos desde la estrategia.">
-  <meta name="theme-color" content="#F5EFE8">
+  <meta name="theme-color" content="#E9B9C8">
   <meta property="og:title" content="ALBE · Branding, identidad visual y comunicación de marca">
   <meta property="og:description" content="Las grandes marcas empiezan con una idea. Hablemos de la tuya.">
   <meta property="og:image" content="img/og.jpg">
@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/gate.js"></script>
-  <script src="js/lamp.js" defer></script>
+  <script src="js/sky.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -31,6 +31,8 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
+
+  <canvas class="sky" aria-hidden="true"></canvas>
 
   <div class="intro" aria-hidden="true">
     <div class="intro__bubbles"><i></i><i></i><i></i><i></i><i></i></div>
@@ -66,243 +68,154 @@
       <a href="#proceso" data-i18n="nav.process">Proceso</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
-    <a class="menu__ig" href="https://www.instagram.com/albeiroclavijoc/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@albeiroclavijoc</a>
+    <a class="menu__ig" href="https://www.instagram.com/albeiroclavijoc/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@albeiroclavijoc</a>
   </div>
 
-  <main>
-    <!-- HERO · la lámpara -->
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <canvas class="lamp lamp--hero" data-lamp="hero" aria-hidden="true"></canvas>
-      <div class="hero__inner">
-        <h1 class="hero__brand">
-          <img src="img/albe-wordmark.webp" alt="ALBE" width="900" height="522" fetchpriority="high">
-        </h1>
-        <div class="hero__copy">
+  <!-- barra de vuelo: dónde vas -->
+  <nav class="rail" aria-label="Tu recorrido" data-i18n-aria="rail.label">
+    <div class="rail__track" aria-hidden="true"><i class="rail__fill"></i><i class="rail__mark"><svg><use href="#i-spark"/></svg></i></div>
+    <ol class="rail__stops" role="list">
+      <li><a href="#inicio"><span data-i18n="rail.home">Inicio</span></a></li>
+      <li><a href="#sobre-mi"><span data-i18n="nav.about">Sobre mí</span></a></li>
+      <li><a href="#servicios"><span data-i18n="nav.services">Servicios</span></a></li>
+      <li><a href="#proceso"><span data-i18n="nav.process">Proceso</span></a></li>
+      <li><a href="#juntos"><span data-i18n="rail.method">Cómo trabajamos</span></a></li>
+      <li><a href="#contacto"><span data-i18n="nav.contact">Contacto</span></a></li>
+    </ol>
+  </nav>
+
+  <main class="flight">
+    <!-- INICIO · encima del mar de nubes -->
+    <section class="st st--hero" id="inicio" aria-labelledby="hero-title">
+      <div class="st__stage">
+        <div class="hero">
+          <h1 class="hero__brand"><img src="img/albe-wordmark.webp" alt="ALBE" width="900" height="522" fetchpriority="high"></h1>
           <p class="hero__title" id="hero-title" data-i18n="hero.title">Marcas con personalidad, de la idea a la&nbsp;identidad.</p>
-          <p class="hero__sub" data-i18n="hero.sub">Branding, rebranding, identidad visual y comunicación de marca. Trabajo contigo, uno a uno, y siempre desde la estrategia.</p>
           <div class="hero__actions">
-            <a class="btn btn--wax" data-wa="hero" href="https://wa.me/573147858191" target="_blank" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta">Cuéntame de tu marca</span>
+            <a class="btn btn--cloud" data-wa="hero" href="https://wa.me/573147858191" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta">Cuéntame de tu marca</span><i class="btn__drop" aria-hidden="true"></i>
             </a>
-            <a class="link" href="#proceso"><span data-i18n="hero.link">Ver cómo trabajo</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
+          <nav class="map" aria-label="Secciones" data-i18n-aria="map.label">
+            <p class="map__hint" data-i18n="map.hint">Elige a dónde volar</p>
+            <ul class="map__list" role="list">
+              <li><a class="mapc" href="#sobre-mi"><b data-i18n="nav.about">Sobre mí</b><span data-i18n="map.1">Quién soy y cómo pienso</span></a></li>
+              <li><a class="mapc" href="#servicios"><b data-i18n="nav.services">Servicios</b><span data-i18n="map.2">Branding, rebranding y más</span></a></li>
+              <li><a class="mapc" href="#proceso"><b data-i18n="nav.process">Proceso</b><span data-i18n="map.3">Cinco etapas, una marca</span></a></li>
+              <li><a class="mapc" href="#juntos"><b data-i18n="rail.method">Cómo trabajamos</b><span data-i18n="map.4">Paso a paso, contigo</span></a></li>
+              <li><a class="mapc" href="#contacto"><b data-i18n="nav.contact">Contacto</b><span data-i18n="map.5">Hablemos de tu marca</span></a></li>
+            </ul>
+          </nav>
         </div>
       </div>
-      <p class="hero__hint" aria-hidden="true" data-i18n="hero.hint">Mueve una idea</p>
-    </section>
-
-    <!-- BASE de la lámpara: manifiesto -->
-    <section class="base" aria-label="Manifiesto">
-      <svg class="base__cap" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V58C240 18 480 4 720 4s480 14 720 54v32Z"/></svg>
-      <p class="base__line" data-i18n="manifest">Un logo bonito no alcanza. Primero entiendo qué necesita <em>decir</em> tu marca; después le doy&nbsp;forma.</p>
     </section>
 
     <!-- SOBRE MÍ -->
-    <section class="about" id="sobre-mi" aria-labelledby="about-title">
-      <div class="about__orb" aria-hidden="true">
-        <div class="orb orb--big"></div>
-        <svg class="about__crown"><use href="#i-crown"/></svg>
-        <svg class="about__dash"><use href="#i-dash"/></svg>
-      </div>
-      <div class="about__text">
-        <h2 class="h2" id="about-title" data-i18n="about.title">Soy Albe.</h2>
-        <p class="lead" data-i18n="about.p1">Comunicador social y periodista, con diplomado en Comunicación Estratégica y experiencia en redes sociales y comunicación de marca.</p>
-        <p data-i18n="about.p2">ALBE nace de unir esa formación con la creatividad y con algo que me mueve: construir marcas con personalidad, propósito y coherencia.</p>
-        <p data-i18n="about.p3">Mi trabajo empieza antes del diseño. Primero entiendo qué necesita comunicar tu marca; luego encuentro la manera de decirlo y de que se vea.</p>
-        <ul class="creds" aria-label="Formación" data-i18n-aria="about.credsLabel">
-          <li data-i18n="about.c1">Comunicación social</li>
-          <li data-i18n="about.c2">Periodismo</li>
-          <li data-i18n="about.c3">Comunicación estratégica</li>
-          <li data-i18n="about.c4">Redes sociales</li>
-        </ul>
+    <section class="st" id="sobre-mi" aria-labelledby="about-title">
+      <div class="st__stage">
+        <div class="cloud cloud--about">
+          <svg class="cloud__crown" aria-hidden="true"><use href="#i-crown"/></svg>
+          <h2 class="h2" id="about-title" data-i18n="about.title">Soy Albe.</h2>
+          <p class="quote" data-i18n="manifest">Un logo bonito no alcanza. Primero entiendo qué necesita <em>decir</em> tu marca; después le doy&nbsp;forma.</p>
+          <p class="lead" data-i18n="about.p1">Comunicador social y periodista, con diplomado en Comunicación Estratégica y experiencia en redes sociales y comunicación de marca.</p>
+          <p data-i18n="about.p3">Mi trabajo empieza antes del diseño. Primero entiendo qué necesita comunicar tu marca; luego encuentro la manera de decirlo y de que se vea.</p>
+          <ul class="creds" aria-label="Formación" data-i18n-aria="about.credsLabel">
+            <li data-i18n="about.c1">Comunicación social</li>
+            <li data-i18n="about.c2">Periodismo</li>
+            <li data-i18n="about.c3">Comunicación estratégica</li>
+            <li data-i18n="about.c4">Redes sociales</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- SERVICIOS -->
-    <section class="services" id="servicios" aria-labelledby="services-title">
-      <div class="services__head">
-        <h2 class="h2" id="services-title" data-i18n="services.title">Lo que hago por tu marca</h2>
+    <section class="st" id="servicios" aria-labelledby="services-title">
+      <div class="st__stage">
+        <div class="cloud cloud--wide">
+          <h2 class="h2" id="services-title" data-i18n="services.title">Lo que hago por tu marca</h2>
+          <div class="pick" data-pick>
+            <div class="pick__row" role="group" aria-label="Servicios" data-i18n-aria="nav.services">
+              <button class="orb" type="button" aria-pressed="true" aria-controls="svc-d" data-i="0"><span>Branding</span></button>
+              <button class="orb" type="button" aria-pressed="false" aria-controls="svc-d" data-i="1"><span>Rebranding</span></button>
+              <button class="orb" type="button" aria-pressed="false" aria-controls="svc-d" data-i="2"><span data-i18n="svc.3.name">Identidad visual</span></button>
+              <button class="orb" type="button" aria-pressed="false" aria-controls="svc-d" data-i="3"><span data-i18n="svc.4.name">Comunicación de marca</span></button>
+            </div>
+            <div class="pick__detail" id="svc-d" aria-live="polite">
+              <div class="pick__item is-on"><p class="pick__for" data-i18n="svc.1.for">Para marcas que van a nacer.</p><p data-i18n="svc.1.text">Construyo sus bases estratégicas, conceptuales, verbales y visuales para que salgan al mundo con una identidad sólida y coherente.</p></div>
+              <div class="pick__item"><p class="pick__for" data-i18n="svc.2.for">Para marcas que ya existen y se quedaron cortas.</p><p data-i18n="svc.2.text">Renuevo su identidad, fortalezco su comunicación y la preparo para lo que viene, sin perder lo que ya la hace reconocible.</p></div>
+              <div class="pick__item"><p class="pick__for" data-i18n="svc.3.for">Para que tu marca se reconozca a primera vista.</p><p data-i18n="svc.3.text">Un sistema visual completo que expresa su personalidad: logotipo, colores, tipografías, elementos gráficos y sus aplicaciones.</p></div>
+              <div class="pick__item"><p class="pick__for" data-i18n="svc.4.for">Para que tu marca hable con una sola voz.</p><p data-i18n="svc.4.text">Defino cómo se expresa, qué mensajes repite y cómo se relaciona con su público, con una personalidad que se mantiene en cada canal.</p></div>
+            </div>
+          </div>
+          <p class="note"><span data-i18n="services.note">¿No sabes cuál necesitas? Lo vemos juntos.</span>
+            <a class="link" data-wa="services" href="https://wa.me/573147858191" target="_blank" rel="noopener"><span data-i18n="services.noteCta">Escríbeme</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </p>
+        </div>
       </div>
-      <ul class="svc" role="list">
-        <li class="svc__item is-open">
-          <button class="svc__btn" type="button" aria-expanded="true" aria-controls="svc-1" id="svc-b1">
-            <span class="svc__dot" aria-hidden="true"></span><span class="svc__name">Branding</span><svg class="svc__plus" aria-hidden="true"><use href="#i-plus"/></svg>
-          </button>
-          <div class="svc__panel" id="svc-1" role="region" aria-labelledby="svc-b1"><div class="svc__body">
-            <p class="svc__for" data-i18n="svc.1.for">Para marcas que van a nacer.</p>
-            <p data-i18n="svc.1.text">Construyo sus bases estratégicas, conceptuales, verbales y visuales para que salgan al mundo con una identidad sólida y coherente.</p>
-          </div></div>
-        </li>
-        <li class="svc__item">
-          <button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-2" id="svc-b2">
-            <span class="svc__dot" aria-hidden="true"></span><span class="svc__name">Rebranding</span><svg class="svc__plus" aria-hidden="true"><use href="#i-plus"/></svg>
-          </button>
-          <div class="svc__panel" id="svc-2" role="region" aria-labelledby="svc-b2"><div class="svc__body">
-            <p class="svc__for" data-i18n="svc.2.for">Para marcas que ya existen y se quedaron cortas.</p>
-            <p data-i18n="svc.2.text">Renuevo su identidad, fortalezco su comunicación y la preparo para lo que viene, sin perder lo que ya la hace reconocible.</p>
-          </div></div>
-        </li>
-        <li class="svc__item">
-          <button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-3" id="svc-b3">
-            <span class="svc__dot" aria-hidden="true"></span><span class="svc__name" data-i18n="svc.3.name">Identidad visual</span><svg class="svc__plus" aria-hidden="true"><use href="#i-plus"/></svg>
-          </button>
-          <div class="svc__panel" id="svc-3" role="region" aria-labelledby="svc-b3"><div class="svc__body">
-            <p class="svc__for" data-i18n="svc.3.for">Para que tu marca se reconozca a primera vista.</p>
-            <p data-i18n="svc.3.text">Un sistema visual completo que expresa su personalidad: logotipo, colores, tipografías, elementos gráficos y sus aplicaciones.</p>
-          </div></div>
-        </li>
-        <li class="svc__item">
-          <button class="svc__btn" type="button" aria-expanded="false" aria-controls="svc-4" id="svc-b4">
-            <span class="svc__dot" aria-hidden="true"></span><span class="svc__name" data-i18n="svc.4.name">Comunicación de marca</span><svg class="svc__plus" aria-hidden="true"><use href="#i-plus"/></svg>
-          </button>
-          <div class="svc__panel" id="svc-4" role="region" aria-labelledby="svc-b4"><div class="svc__body">
-            <p class="svc__for" data-i18n="svc.4.for">Para que tu marca hable con una sola voz.</p>
-            <p data-i18n="svc.4.text">Defino cómo se expresa, qué mensajes repite y cómo se relaciona con su público, con una personalidad que se mantiene en cada canal.</p>
-          </div></div>
-        </li>
-      </ul>
-      <p class="services__note"><span data-i18n="services.note">¿No sabes cuál necesitas? Lo vemos juntos.</span>
-        <a class="link" data-wa="services" href="https://wa.me/573147858191" target="_blank" rel="noopener"><span data-i18n="services.noteCta">Escríbeme</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </p>
     </section>
 
-    <!-- PROCESO · las cinco burbujas se funden -->
-    <section class="process" id="proceso" aria-labelledby="process-title">
-      <header class="process__head">
-        <h2 class="h2" id="process-title" data-i18n="process.title">Cinco etapas, una sola marca.</h2>
-        <p class="lead" data-i18n="process.sub">Así se construye tu branding. Cada etapa suma una idea; al final, todo se funde en un manual de marca.</p>
-      </header>
-
-      <div class="process__grid">
-        <div class="process__stage" aria-hidden="true">
-          <div class="process__vessel">
-            <canvas class="lamp lamp--process" data-lamp="process"></canvas>
-            <div class="process__labels">
-              <span data-ball="0" data-i18n="st.1.short">Estrategia</span>
-              <span data-ball="1" data-i18n="st.2.short">Voz</span>
-              <span data-ball="2" data-i18n="st.3.short">Identidad visual</span>
-              <span data-ball="3" data-i18n="st.4.short">Aplicaciones</span>
-              <span data-ball="4" data-i18n="st.5.short">Manual</span>
+    <!-- PROCESO · cinco etapas, simple -->
+    <section class="st" id="proceso" aria-labelledby="process-title">
+      <div class="st__stage">
+        <div class="cloud cloud--wide">
+          <h2 class="h2" id="process-title" data-i18n="process.title">Cinco etapas, una sola marca.</h2>
+          <div class="pick pick--grow" data-pick>
+            <div class="pick__row" role="group" aria-label="Etapas" data-i18n-aria="process.label">
+              <button class="orb" type="button" aria-pressed="true" aria-controls="st-d" data-i="0"><span data-i18n="st.1.short">Estrategia</span></button>
+              <button class="orb" type="button" aria-pressed="false" aria-controls="st-d" data-i="1"><span data-i18n="st.2.short">Voz</span></button>
+              <button class="orb" type="button" aria-pressed="false" aria-controls="st-d" data-i="2"><span data-i18n="st.3.short">Identidad visual</span></button>
+              <button class="orb" type="button" aria-pressed="false" aria-controls="st-d" data-i="3"><span data-i18n="st.4.short">Aplicaciones</span></button>
+              <button class="orb orb--crown" type="button" aria-pressed="false" aria-controls="st-d" data-i="4"><svg aria-hidden="true"><use href="#i-crown"/></svg><span data-i18n="st.5.short">Manual</span></button>
             </div>
-            <svg class="process__crown"><use href="#i-crown"/></svg>
-            <svg class="process__spark"><use href="#i-spark"/></svg>
-            <p class="process__done" data-i18n="process.done">Tu marca, completa.</p>
+            <div class="pick__detail" id="st-d" aria-live="polite">
+              <div class="pick__item is-on"><p class="pick__for" data-i18n="st.1.text">Las bases de todo: quién es tu marca, por qué existe y cómo quiere ser percibida.</p><p class="pick__list" data-i18n="st.1.list">Manifiesto · Propósito · Valores · Misión · Visión · Público objetivo · Personalidad · Posicionamiento</p></div>
+              <div class="pick__item"><p class="pick__for" data-i18n="st.2.text">Cómo habla tu marca, cómo se relaciona y cómo se comunica en cada canal.</p><p class="pick__list" data-i18n="st.2.list">Slogan · Mensajes clave · Voz de marca · Tono de comunicación · Lineamientos de comunicación</p></div>
+              <div class="pick__item"><p class="pick__for" data-i18n="st.3.text">Una sola propuesta visual, nacida de la estrategia, que afinamos juntos con tus aprobaciones y correcciones.</p><p class="pick__list" data-i18n="st.3.list">Concepto creativo · Logotipo y sus versiones · Paleta cromática · Tipografías · Usos correctos · Mascota, si el concepto la pide</p></div>
+              <div class="pick__item"><p class="pick__for" data-i18n="st.4.text">Tu identidad en la vida real, para que veas tu marca donde la verán tus clientes.</p><p class="pick__list" data-i18n="st.4.list">Mockups · Feed de redes sociales · Dirección fotográfica</p></div>
+              <div class="pick__item"><p class="pick__for" data-i18n="st.5.text">Un manual que reúne todo lo estratégico, verbal y visual que construimos, listo para usar.</p><p class="pick__list" data-i18n="st.5.list">Manual en PDF · Archivos del logotipo · Códigos de color · Referencias tipográficas · Mockups</p></div>
+            </div>
           </div>
         </div>
-
-        <ol class="stages" role="list">
-          <li class="stage" data-stage="0">
-            <h3 class="h3" data-i18n="st.1.title">Estrategia de marca <span class="stage__en" lang="en">Brand Strategy</span></h3>
-            <p data-i18n="st.1.text">Las bases de todo: quién es tu marca, por qué existe y cómo quiere ser percibida.</p>
-            <p class="stage__list" data-i18n="st.1.list">Manifiesto · Propósito · Valores · Misión · Visión · Público objetivo · Personalidad · Posicionamiento</p>
-            <button class="more" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="more.open">Ver qué incluye</span></button>
-            <div class="more__panel"><dl class="more__dl">
-              <dt>Brand Manifesto</dt><dd data-i18n="st.1.d1">El alma, la esencia y la filosofía de la marca, en un texto.</dd>
-              <dt data-i18n="st.1.t2">Propósito de marca</dt><dd data-i18n="st.1.d2">Su razón de existir, más allá de vender productos o servicios.</dd>
-              <dt>Brand Values</dt><dd data-i18n="st.1.d3">De cuatro a cinco valores que orientan cada acción.</dd>
-              <dt data-i18n="st.1.t4">Misión</dt><dd data-i18n="st.1.d4">Qué hace la marca, para quién y con qué propósito.</dd>
-              <dt data-i18n="st.1.t5">Visión</dt><dd data-i18n="st.1.d5">Hacia dónde quiere llegar.</dd>
-              <dt data-i18n="st.1.t6">Público objetivo</dt><dd data-i18n="st.1.d6">Las personas a las que le habla.</dd>
-              <dt data-i18n="st.1.t7">Personalidad de marca</dt><dd data-i18n="st.1.d7">Los rasgos que definen cómo se comporta.</dd>
-              <dt data-i18n="st.1.t8">Posicionamiento</dt><dd data-i18n="st.1.d8">El lugar que quiere ocupar en la mente de su público.</dd>
-            </dl></div>
-          </li>
-          <li class="stage" data-stage="1">
-            <h3 class="h3" data-i18n="st.2.title">Identidad verbal <span class="stage__en" lang="en">Brand Voice</span></h3>
-            <p data-i18n="st.2.text">Cómo habla tu marca, cómo se relaciona y cómo se comunica en cada canal.</p>
-            <p class="stage__list" data-i18n="st.2.list">Slogan · Key Messages · Voz de marca · Tono de comunicación · Lineamientos de comunicación</p>
-            <button class="more" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="more.open">Ver qué incluye</span></button>
-            <div class="more__panel"><dl class="more__dl">
-              <dt>Slogan</dt><dd data-i18n="st.2.d1">Varias propuestas que resumen la esencia de la marca.</dd>
-              <dt>Key Messages</dt><dd data-i18n="st.2.d2">Frases clave que se repiten y la hacen reconocible.</dd>
-              <dt data-i18n="st.2.t3">Voz de marca</dt><dd data-i18n="st.2.d3">Una personalidad al hablar que se mantiene en todos los canales.</dd>
-              <dt data-i18n="st.2.t4">Tono de comunicación</dt><dd data-i18n="st.2.d4">Cómo se expresa según el contexto, la situación y el público.</dd>
-              <dt data-i18n="st.2.t5">Lineamientos de comunicación</dt><dd data-i18n="st.2.d5">Guías para redes sociales, publicidad y atención al cliente.</dd>
-            </dl></div>
-          </li>
-          <li class="stage" data-stage="2">
-            <h3 class="h3" data-i18n="st.3.title">Identidad visual <span class="stage__en" lang="en">Visual Identity</span></h3>
-            <p data-i18n="st.3.text">Una sola propuesta visual, nacida de la estrategia, que afinamos juntos con tus aprobaciones y correcciones.</p>
-            <p class="stage__list" data-i18n="st.3.list">Concepto creativo · Propuesta visual · Logotipo · Sistema de logotipos · Paleta cromática · Usos correctos · Tipografías · Mascota</p>
-            <button class="more" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="more.open">Ver qué incluye</span></button>
-            <div class="more__panel"><dl class="more__dl">
-              <dt data-i18n="st.3.t1">Concepto y dirección creativa</dt><dd data-i18n="st.3.d1">La inspiración y el enfoque visual de la marca.</dd>
-              <dt data-i18n="st.3.t2">Propuesta de identidad visual</dt><dd data-i18n="st.3.d2">La presentación del sistema visual completo.</dd>
-              <dt data-i18n="st.3.t3">Conceptualización del logotipo</dt><dd data-i18n="st.3.d3">Cómo se construye, qué significa y qué elementos lo forman.</dd>
-              <dt data-i18n="st.3.t4">Sistema de logotipos</dt><dd data-i18n="st.3.d4">Logotipo, isotipo, imagotipo, isologo y sus variaciones, según corresponda.</dd>
-              <dt data-i18n="st.3.t5">Paleta cromática</dt><dd data-i18n="st.3.d5">Colores principales y secundarios con sus códigos.</dd>
-              <dt data-i18n="st.3.t6">Usos correctos</dt><dd data-i18n="st.3.d6">Cómo aplicar la identidad sin desfigurarla.</dd>
-              <dt data-i18n="st.3.t7">Sistema tipográfico</dt><dd data-i18n="st.3.d7">Tipografías principales, secundarias y complementarias.</dd>
-              <dt data-i18n="st.3.t8">Mascota o personaje</dt><dd data-i18n="st.3.d8">Un personaje que represente a la marca, cuando el concepto lo pida.</dd>
-            </dl></div>
-          </li>
-          <li class="stage" data-stage="3">
-            <h3 class="h3" data-i18n="st.4.title">Aplicaciones de marca <span class="stage__en" lang="en">Brand Applications</span></h3>
-            <p data-i18n="st.4.text">Tu identidad en la vida real, para que veas tu marca donde la verán tus clientes.</p>
-            <p class="stage__list" data-i18n="st.4.list">Mockups · Feed de redes sociales · Dirección fotográfica</p>
-            <button class="more" type="button" aria-expanded="false"><svg aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="more.open">Ver qué incluye</span></button>
-            <div class="more__panel"><dl class="more__dl">
-              <dt>Mockups</dt><dd data-i18n="st.4.d1">Empaques, productos, bolsas, uniformes, papelería y publicidad, según tu negocio.</dd>
-              <dt data-i18n="st.4.t2">Feed de redes sociales</dt><dd data-i18n="st.4.d2">Cómo se vería tu perfil con una estética coherente.</dd>
-              <dt data-i18n="st.4.t3">Dirección y estilo fotográfico</dt><dd data-i18n="st.4.d3">Luz, composición, ambientación, encuadres y tratamiento de tus fotos.</dd>
-            </dl></div>
-          </li>
-          <li class="stage" data-stage="4">
-            <h3 class="h3" data-i18n="st.5.title">Entrega final <span class="stage__en" lang="en">Brand Guidelines</span></h3>
-            <p data-i18n="st.5.text">Un manual que reúne todo lo estratégico, verbal y visual que construimos, listo para usar.</p>
-            <ul class="deliver" role="list">
-              <li data-i18n="st.5.l1">Manual de marca en PDF</li>
-              <li data-i18n="st.5.l2">Archivos del logotipo y sus variaciones</li>
-              <li data-i18n="st.5.l3">Códigos de la paleta cromática</li>
-              <li data-i18n="st.5.l4">Referencias tipográficas</li>
-              <li data-i18n="st.5.l5">Mockups y aplicaciones de marca</li>
-            </ul>
-          </li>
-        </ol>
       </div>
-      <p class="process__close" data-i18n="process.close">Una marca sólida, reconocible y coherente, que se queda en la gente por su personalidad, por lo que dice y por cómo se siente.</p>
     </section>
 
-    <!-- MÉTODO -->
-    <section class="method" aria-labelledby="method-title">
-      <div class="method__head">
-        <h2 class="h2" id="method-title" data-i18n="method.title">Cómo trabajamos juntos</h2>
-        <div class="reel-nav">
-          <button type="button" data-dir="-1" aria-label="Paso anterior" data-i18n-aria="method.prev" disabled><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button type="button" data-dir="1" aria-label="Paso siguiente" data-i18n-aria="method.next"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <!-- CÓMO TRABAJAMOS -->
+    <section class="st" id="juntos" aria-labelledby="method-title">
+      <div class="st__stage">
+        <div class="cloud cloud--wide">
+          <h2 class="h2" id="method-title" data-i18n="method.title">Cómo trabajamos juntos</h2>
+          <ol class="steps" role="list">
+            <li><b>1</b><h3 data-i18n="m.1.t">Nos conocemos</h3><p data-i18n="m.1.s">Me cuentas de tu negocio y de lo que buscas.</p></li>
+            <li><b>2</b><h3 data-i18n="m.2.t">Te presento la idea</h3><p data-i18n="m.2.s">Concepto y dirección creativa, para ajustarlos juntos.</p></li>
+            <li><b>3</b><h3 data-i18n="m.3.t">Desarrollo creativo</h3><p data-i18n="m.3.p">Trabajo a partir de lo que aprobaste y de tus observaciones.</p></li>
+            <li><b>4</b><h3 data-i18n="m.4.t">Te muestro avances</h3><p data-i18n="m.4.s">Ves cómo evoluciona tu marca mientras la construimos.</p></li>
+            <li><b>5</b><h3 data-i18n="m.5.t">Entrega final</h3><p data-i18n="m.5.s">Recibes todos los materiales del servicio que elegiste.</p></li>
+          </ol>
         </div>
       </div>
-      <ol class="reel" role="list" tabindex="0" aria-label="Pasos de trabajo" data-i18n-aria="method.label">
-        <li class="step"><span class="step__n">1</span><h3 class="h3" data-i18n="m.1.t">Nos conocemos</h3><p data-i18n="m.1.p">En la primera reunión me cuentas de tu negocio, qué buscas, tus objetivos y qué esperas del proyecto.</p></li>
-        <li class="step"><span class="step__n">2</span><h3 class="h3" data-i18n="m.2.t">Te presento la idea</h3><p data-i18n="m.2.p">En la segunda reunión te muestro el concepto y la dirección creativa. Lo conversamos y definimos los ajustes.</p></li>
-        <li class="step"><span class="step__n">3</span><h3 class="h3" data-i18n="m.3.t">Desarrollo creativo</h3><p data-i18n="m.3.p">Trabajo a partir de lo que aprobaste y de tus observaciones.</p></li>
-        <li class="step"><span class="step__n">4</span><h3 class="h3" data-i18n="m.4.t">Te muestro avances</h3><p data-i18n="m.4.p">Estamos en contacto todo el tiempo: ves cómo evoluciona tu marca mientras la construimos.</p></li>
-        <li class="step"><span class="step__n">5</span><h3 class="h3" data-i18n="m.5.t">Entrega final</h3><p data-i18n="m.5.p">Con el resultado aprobado, te entrego todos los materiales del servicio que elegiste.</p></li>
-      </ol>
     </section>
 
-    <!-- CONTACTO -->
-    <section class="contact" id="contacto" aria-labelledby="contact-title">
-      <canvas class="lamp lamp--contact" data-lamp="contact" aria-hidden="true"></canvas>
-      <div class="contact__inner">
-        <svg class="contact__crown" aria-hidden="true"><use href="#i-crown"/></svg>
-        <h2 class="contact__title" id="contact-title" data-i18n="contact.title">Las grandes marcas empiezan con una idea. <em>Hablemos de la tuya.</em></h2>
-        <a class="btn btn--ink btn--big" data-wa="contact" href="https://wa.me/573147858191" target="_blank" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="contact.cta">Escríbeme por WhatsApp</span>
-        </a>
-        <ul class="contact__alt" role="list">
-          <li><a href="mailto:albclavijo2714@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>albclavijo2714@gmail.com</a></li>
-          <li><a href="https://www.instagram.com/albeiroclavijoc/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@albeiroclavijoc</a></li>
-        </ul>
+    <!-- CONTACTO · cielo abierto -->
+    <section class="st st--last" id="contacto" aria-labelledby="contact-title">
+      <div class="st__stage">
+        <div class="cloud cloud--contact">
+          <svg class="cloud__crown" aria-hidden="true"><use href="#i-crown"/></svg>
+          <h2 class="contact__title" id="contact-title" data-i18n="contact.title">Las grandes marcas empiezan con una idea. <em>Hablemos de la tuya.</em></h2>
+          <a class="btn btn--ink btn--big" data-wa="contact" href="https://wa.me/573147858191" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="contact.cta">Escríbeme por WhatsApp</span>
+          </a>
+          <ul class="contact__alt" role="list">
+            <li><a href="https://www.instagram.com/albeiroclavijoc/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>@albeiroclavijoc</a></li>
+            <li><a href="mailto:albclavijo2714@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>albclavijo2714@gmail.com</a></li>
+          </ul>
+          <footer class="foot">
+            <p><span data-i18n="foot.line">Branding, identidad visual y comunicación de marca.</span> © <span data-year>2026</span> ALBE</p>
+          </footer>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer class="foot">
-    <img src="img/albe-wordmark-light.webp" alt="ALBE" width="900" height="522" loading="lazy">
-    <p data-i18n="foot.line">Branding, identidad visual y comunicación de marca.</p>
-    <p class="foot__small">© <span data-year>2026</span> ALBE</p>
-  </footer>
 
   <a class="wa-float" data-wa="float" href="https://wa.me/573147858191" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-i18n-aria="float.aria">
     <span class="wa-float__bubble"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>

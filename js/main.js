@@ -4,7 +4,8 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var fly = root.classList.contains('fly');
+  var coarse = matchMedia('(pointer: coarse)').matches;
 
   /* ================= idioma ================= */
   var WA = '573147858191';
@@ -30,15 +31,12 @@
     'skip': 'Skip to content',
     'nav.about': 'About me', 'nav.services': 'Services', 'nav.process': 'Process', 'nav.contact': 'Contact',
     'menu.open': 'Open menu',
+    'rail.label': 'Your journey', 'map.label': 'Sections', 'map.hint': 'Choose where to fly', 'map.1': 'Who I am and how I think', 'map.2': 'Branding, rebranding and more', 'map.3': 'Five stages, one brand', 'map.4': 'Step by step, with you', 'map.5': 'Let’s talk about your brand', 'back': 'Back to the sky', 'next': 'Next', 'rail.home': 'Home', 'rail.manifest': 'The idea', 'rail.method': 'How we work',
     'hero.title': 'Brands with personality, from the first idea to a full&nbsp;identity.',
-    'hero.sub': 'Branding, rebranding, visual identity and brand communication. I work with you one on one, always starting from strategy.',
     'hero.cta': 'Tell me about your brand',
-    'hero.link': 'See how I work',
-    'hero.hint': 'Move an idea',
     'manifest': 'A pretty logo is not enough. First I understand what your brand needs to <em>say</em>; then I give it&nbsp;shape.',
     'about.title': 'I’m Albe.',
     'about.p1': 'Social communicator and journalist, with a diploma in Strategic Communication and experience in social media and brand communication.',
-    'about.p2': 'ALBE was born from bringing that background together with creativity and with something that drives me: building brands with personality, purpose and coherence.',
     'about.p3': 'My work starts before design. First I understand what your brand needs to communicate; then I find the way to say it and to show it.',
     'about.credsLabel': 'Background',
     'about.c1': 'Social communication', 'about.c2': 'Journalism', 'about.c3': 'Strategic communication', 'about.c4': 'Social media',
@@ -56,72 +54,32 @@
     'services.note': 'Not sure which one you need? We’ll figure it out together.',
     'services.noteCta': 'Write to me',
     'process.title': 'Five stages, one brand.',
-    'process.sub': 'This is how your branding is built. Each stage adds an idea; in the end, everything merges into a brand manual.',
-    'process.done': 'Your brand, complete.',
+    'process.label': 'Stages',
     'st.1.short': 'Strategy', 'st.2.short': 'Voice', 'st.3.short': 'Visual identity', 'st.4.short': 'Applications', 'st.5.short': 'Guidelines',
-    'more.open': 'See what’s included', 'more.close': 'Hide details',
-    'st.1.title': 'Brand Strategy',
     'st.1.text': 'The foundation of everything: who your brand is, why it exists and how it wants to be perceived.',
     'st.1.list': 'Manifesto · Purpose · Values · Mission · Vision · Target audience · Personality · Positioning',
-    'st.1.d1': 'The soul, essence and philosophy of the brand, in one text.',
-    'st.1.t2': 'Brand purpose', 'st.1.d2': 'Its reason to exist, beyond selling products or services.',
-    'st.1.d3': 'Four to five values that guide every action.',
-    'st.1.t4': 'Mission', 'st.1.d4': 'What the brand does, for whom and with what purpose.',
-    'st.1.t5': 'Vision', 'st.1.d5': 'Where it wants to go.',
-    'st.1.t6': 'Target audience', 'st.1.d6': 'The people it speaks to.',
-    'st.1.t7': 'Brand personality', 'st.1.d7': 'The traits that define how it behaves.',
-    'st.1.t8': 'Positioning', 'st.1.d8': 'The place it wants to hold in its audience’s mind.',
-    'st.2.title': 'Brand Voice',
     'st.2.text': 'How your brand speaks, builds relationships and communicates on every channel.',
-    'st.2.list': 'Slogan · Key Messages · Brand voice · Tone of communication · Communication guidelines',
-    'st.2.d1': 'Several proposals that sum up the essence of the brand.',
-    'st.2.d2': 'Key phrases that repeat and make it recognizable.',
-    'st.2.t3': 'Brand voice', 'st.2.d3': 'A speaking personality that stays the same on every channel.',
-    'st.2.t4': 'Tone of communication', 'st.2.d4': 'How it expresses itself depending on context, situation and audience.',
-    'st.2.t5': 'Communication guidelines', 'st.2.d5': 'Guides for social media, advertising and customer service.',
-    'st.3.title': 'Visual Identity',
+    'st.2.list': 'Slogan · Key messages · Brand voice · Tone of communication · Communication guidelines',
     'st.3.text': 'One visual proposal, grounded in strategy, that we refine together through your approvals and corrections.',
-    'st.3.list': 'Creative concept · Visual proposal · Logo · Logo system · Color palette · Correct usage · Typography · Mascot',
-    'st.3.t1': 'Concept and creative direction', 'st.3.d1': 'The inspiration and visual approach of the brand.',
-    'st.3.t2': 'Visual identity proposal', 'st.3.d2': 'The presentation of the complete visual system.',
-    'st.3.t3': 'Logo concept', 'st.3.d3': 'How it is built, what it means and which elements form it.',
-    'st.3.t4': 'Logo system', 'st.3.d4': 'Logotype, isotype, imagotype, isologo and their variations, as needed.',
-    'st.3.t5': 'Color palette', 'st.3.d5': 'Primary and secondary colors with their codes.',
-    'st.3.t6': 'Correct usage', 'st.3.d6': 'How to apply the identity without distorting it.',
-    'st.3.t7': 'Type system', 'st.3.d7': 'Primary, secondary and complementary typefaces.',
-    'st.3.t8': 'Mascot or character', 'st.3.d8': 'A character that represents the brand, when the concept calls for it.',
-    'st.4.title': 'Brand Applications',
+    'st.3.list': 'Creative concept · Logo and its versions · Color palette · Typography · Correct usage · Mascot, if the concept calls for one',
     'st.4.text': 'Your identity in real life, so you can see your brand where your customers will see it.',
     'st.4.list': 'Mockups · Social media feed · Photography direction',
-    'st.4.d1': 'Packaging, products, bags, uniforms, stationery and advertising, depending on your business.',
-    'st.4.t2': 'Social media feed', 'st.4.d2': 'How your profile would look with a coherent aesthetic.',
-    'st.4.t3': 'Photography direction and style', 'st.4.d3': 'Lighting, composition, setting, framing and treatment of your photos.',
-    'st.5.title': 'Brand Guidelines',
     'st.5.text': 'A manual that gathers everything strategic, verbal and visual we built, ready to use.',
-    'st.5.l1': 'Brand manual in PDF', 'st.5.l2': 'Logo files and variations', 'st.5.l3': 'Color palette codes', 'st.5.l4': 'Typography references', 'st.5.l5': 'Mockups and brand applications',
-    'process.close': 'A solid, recognizable and coherent brand that stays with people for its personality, for what it says and for how it feels.',
+    'st.5.list': 'PDF manual · Logo files · Color codes · Typography references · Mockups',
     'method.title': 'How we work together',
-    'method.prev': 'Previous step', 'method.next': 'Next step',
-    'method.label': 'Working steps',
-    'm.1.t': 'We get to know each other', 'm.1.p': 'In our first meeting you tell me about your business, what you’re looking for, your goals and what you expect from the project.',
-    'm.2.t': 'I present the idea', 'm.2.p': 'In our second meeting I show you the concept and creative direction. We talk it through and define the adjustments.',
+    'm.1.t': 'We get to know each other', 'm.1.s': 'You tell me about your business and what you’re looking for.',
+    'm.2.t': 'I present the idea', 'm.2.s': 'Concept and creative direction, to adjust together.',
     'm.3.t': 'Creative development', 'm.3.p': 'I work from what you approved and from your feedback.',
-    'm.4.t': 'I share progress', 'm.4.p': 'We stay in touch the whole time: you see your brand evolve while we build it.',
-    'm.5.t': 'Final delivery', 'm.5.p': 'Once the result is approved, I deliver all the materials of the service you chose.',
+    'm.4.t': 'I share progress', 'm.4.s': 'You see your brand evolve while we build it.',
+    'm.5.t': 'Final delivery', 'm.5.s': 'You receive all the materials of the service you chose.',
     'contact.title': 'Great brands start with an idea. <em>Let’s talk about yours.</em>',
     'contact.cta': 'Message me on WhatsApp',
     'foot.line': 'Branding, visual identity and brand communication.',
     'float.aria': 'Message me on WhatsApp',
     'float.tip': 'Shall we talk about your brand?'
   };
-  var ES_EXTRA = { 'more.close': 'Ocultar detalle' };
   var lang = root.getAttribute('lang') === 'en' ? 'en' : 'es';
 
-  function t(key) {
-    if (lang === 'en' && EN[key] != null) return EN[key];
-    var el = document.querySelector('[data-i18n="' + key + '"]');
-    return ES_EXTRA[key] || (el && el.dataset.es) || '';
-  }
   function applyLang() {
     root.setAttribute('lang', lang);
     $$('[data-i18n]').forEach(function (el) {
@@ -135,7 +93,6 @@
       el.setAttribute('aria-label', lang === 'en' && EN[k] ? EN[k] : el.dataset.esAria);
     });
     $$('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(WA_MSG[lang][a.dataset.wa] || WA_MSG[lang].contact); });
-    $$('.more').forEach(syncMore);
     document.title = META[lang].title;
     var md = $('meta[name="description"]'); if (md) md.setAttribute('content', META[lang].desc);
     var tg = $('[data-lang-toggle]');
@@ -152,24 +109,19 @@
       requestAnimationFrame(function () { document.body.classList.remove('is-switching'); });
     }, 320);
   });
+  applyLang();
 
-  /* ================= "ver qué incluye" ================= */
-  function syncMore(btn) {
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    var span = btn.querySelector('span');
-    if (span) span.textContent = open ? t('more.close') : (lang === 'en' ? EN['more.open'] : span.dataset.es ? stripTags(span.dataset.es) : 'Ver qué incluye');
-  }
-  function stripTags(s) { var d = document.createElement('div'); d.innerHTML = s; return d.textContent; }
-  $$('.more').forEach(function (btn) {
-    var panel = btn.nextElementSibling; panel.id = panel.id || 'more-' + Math.random().toString(36).slice(2, 7);
-    btn.setAttribute('aria-controls', panel.id);
-    btn.addEventListener('click', function () {
-      btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
-      syncMore(btn);
+  /* ================= burbujas que se eligen (servicios y etapas) ================= */
+  $$('[data-pick]').forEach(function (box) {
+    var btns = $$('.orb', box), items = $$('.pick__item', box);
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.i;
+        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        items.forEach(function (it, j) { it.classList.toggle('is-on', j === i); });
+      });
     });
   });
-
-  applyLang();
 
   /* ================= intro ================= */
   var introOn = root.classList.contains('intro-on');
@@ -178,21 +130,12 @@
     try { sessionStorage.setItem('albe-intro', '1'); } catch (e) {}
     setTimeout(function () {
       intro.classList.add('is-out');
-      setTimeout(function () { root.classList.remove('intro-on'); }, 1000);
-    }, 1900);
+      setTimeout(function () { root.classList.remove('intro-on'); }, 750);
+    }, 1150);
   }
 
-  /* ================= header y menú ================= */
-  var top = $('.top'), lastY = scrollY;
-  function onScroll() {
-    var y = scrollY;
-    top.classList.toggle('is-solid', y > 30);
-    var menuOpen = menu.classList.contains('is-open');
-    if (!menuOpen) top.classList.toggle('is-hidden', y > 500 && y > lastY + 2);
-    if (y < lastY - 2) top.classList.remove('is-hidden');
-    lastY = y;
-  }
-  var menu = $('#menu'), burger = $('.burger');
+  /* ================= menú ================= */
+  var top = $('.top'), menu = $('#menu'), burger = $('.burger');
   function setMenu(open) {
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     burger.setAttribute('aria-label', open ? (lang === 'en' ? 'Close menu' : 'Cerrar menú') : (lang === 'en' ? 'Open menu' : 'Abrir menú'));
@@ -200,7 +143,6 @@
       menu.hidden = false;
       requestAnimationFrame(function () { menu.classList.add('is-open'); });
       root.style.overflow = 'hidden';
-      top.classList.add('is-solid');
     } else {
       menu.classList.remove('is-open');
       root.style.overflow = '';
@@ -208,214 +150,133 @@
     }
   }
   burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
-  $$('#menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // enlace activo según la sección visible
-  var navLinks = $$('.top__nav a');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      navLinks.forEach(function (a) { a.classList.toggle('is-here', a.getAttribute('href') === '#' + en.target.id); });
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  ['inicio', 'sobre-mi', 'servicios', 'proceso', 'contacto'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  /* ================= el vuelo: mapa del cielo → nube elegida ================= */
+  var sky = window.ALBESky ? new ALBESky($('.sky')) : null;
+  var views = $$('.st').map(function (el) {
+    return { el: el, id: el.id, stage: $('.st__stage', el), panel: $('.cloud, .hero', el), hero: el.classList.contains('st--hero') };
+  });
+  var rail = $('.rail'), railLis = $$('.rail__stops li'), navLinks = $$('.top__nav a');
+  var NAMES = { 'sobre-mi': 'nav.about', 'servicios': 'nav.services', 'proceso': 'nav.process', 'juntos': 'rail.method', 'contacto': 'nav.contact' };
+  var ES_NAMES = { 'sobre-mi': 'Sobre mí', 'servicios': 'Servicios', 'proceso': 'Proceso', 'juntos': 'Cómo trabajamos', 'contacto': 'Contacto' };
 
-  /* ================= servicios ================= */
-  var items = $$('.svc__item');
-  function openSvc(item) {
-    items.forEach(function (it) {
-      var on = it === item;
-      it.classList.toggle('is-open', on);
-      it.querySelector('.svc__btn').setAttribute('aria-expanded', on ? 'true' : 'false');
-    });
-  }
-  items.forEach(function (it) {
-    var btn = it.querySelector('.svc__btn'), timer;
-    btn.addEventListener('click', function () {
-      var wide = matchMedia('(min-width: 901px)').matches;
-      if (!wide && it.classList.contains('is-open')) { it.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); return; }
-      openSvc(it);
-    });
-    if (finePointer) {
-      btn.addEventListener('mouseenter', function () { timer = setTimeout(function () { if (matchMedia('(min-width: 901px)').matches) openSvc(it); }, 140); });
-      btn.addEventListener('mouseleave', function () { clearTimeout(timer); });
+  // cada nube: contenido desplazable + pie con "volver al cielo" y "siguiente"
+  views.forEach(function (v, i) {
+    if (v.hero) return;
+    var body = document.createElement('div'); body.className = 'cloud__body';
+    $$(':scope > :not(.cloud__crown)', v.panel).forEach(function (n) { body.appendChild(n); });
+    v.panel.appendChild(body);
+    var foot = document.createElement('div'); foot.className = 'cloud__foot';
+    var html = '<button class="back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Volver al cielo</span></button>';
+    var nx = views[i + 1];
+    if (nx) html += '<a class="next" href="#' + nx.id + '"><span><span class="next__w"><span data-i18n="next">Siguiente</span>: </span><b data-i18n="' + NAMES[nx.id] + '">' + ES_NAMES[nx.id] + '</b></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
+    foot.innerHTML = html;
+    v.panel.appendChild(foot);
+    var h = $('h2', v.panel); if (h) h.setAttribute('tabindex', '-1');
+  });
+  applyLang();
+  railLis.forEach(function (li, j) { li.style.setProperty('--at', (j / (railLis.length - 1)).toFixed(4)); });
+
+  var cur = -1, cam = 0, camFrom = 0, camTo = 0, t0 = -1e9, DUR = 520;
+  function indexOf(id) { for (var i = 0; i < views.length; i++) if (views[i].id === id) return i; return -1; }
+  function mark(i) {
+    rail.style.setProperty('--p', (i / (views.length - 1)).toFixed(4));
+    root.classList.toggle('at-home', i === 0);
+    railLis.forEach(function (li, n) { li.classList.toggle('is-here', n === i); li.classList.toggle('is-passed', n < i); });
+    navLinks.forEach(function (a) { a.classList.toggle('is-here', a.getAttribute('href') === '#' + views[i].id); });
+    top.classList.toggle('is-solid', fly ? i > 0 : scrollY > 30);
+    if (coarse || innerWidth < 900) {
+      rail.classList.add('is-talking'); clearTimeout(mark.t);
+      mark.t = setTimeout(function () { rail.classList.remove('is-talking'); }, 1700);
     }
+  }
+
+  function show(i, o) {
+    o = o || {};
+    if (i < 0 || i === cur) return;
+    var prev = cur; cur = i;
+    var v = views[i];
+    if (fly) {
+      views.forEach(function (w, j) {
+        if (j !== i && j !== prev) w.stage.classList.remove('is-in', 'is-out');
+        w.stage.inert = j !== i;
+      });
+      if (o.origin) {
+        var r = o.origin.getBoundingClientRect();
+        v.stage.style.transformOrigin = (r.left + r.width / 2) + 'px ' + (r.top + r.height / 2) + 'px';
+      } else v.stage.style.transformOrigin = '';
+      v.stage.classList.remove('is-out');
+      if (o.instant) { v.stage.style.transition = 'none'; v.stage.classList.add('is-in'); void v.stage.offsetWidth; v.stage.style.transition = ''; }
+      else v.stage.classList.add('is-in');
+      if (prev >= 0) {
+        var ps = views[prev].stage;
+        ps.classList.remove('is-in');
+        if (!o.instant) { ps.classList.add('is-out'); setTimeout(function () { ps.classList.remove('is-out'); }, 380); }
+      }
+      if (!o.instant && !reduce) { camFrom = cam; camTo = cam + 5.5; t0 = performance.now(); }
+      var body = $('.cloud__body', v.panel); if (body) body.scrollTop = 0;
+      if (o.focus) setTimeout(function () { var h = $('h2', v.panel); if (h) h.focus({ preventScroll: true }); }, DUR);
+    } else if (!o.instant) {
+      var y = v.hero ? 0 : v.el.offsetTop - (top.offsetHeight || 0);
+      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    mark(i);
+    if (o.push) history.pushState({ v: i }, '', i ? '#' + v.id : location.pathname + location.search);
+  }
+
+  document.addEventListener('click', function (e) {
+    var back = e.target.closest && e.target.closest('[data-back]');
+    if (back) { show(0, { push: true }); return; }
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var i = indexOf(a.getAttribute('href').slice(1));
+    if (i < 0) return;
+    e.preventDefault();
+    if (menu.classList.contains('is-open')) setMenu(false);
+    show(i, { push: true, origin: a.classList.contains('mapc') ? a : null, focus: e.detail === 0 });
+  });
+  addEventListener('popstate', function () { show(Math.max(0, indexOf(location.hash.slice(1)))); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && fly && cur > 0 && !menu.classList.contains('is-open')) show(0, { push: true });
+  });
+  if (!fly) addEventListener('scroll', function () {
+    var n = 0;
+    for (var j = 0; j < views.length; j++) if (scrollY >= views[j].el.offsetTop - innerHeight * .4) n = j;
+    if (n !== cur) { cur = n; mark(n); }
+    top.classList.toggle('is-solid', scrollY > 30);
+  }, { passive: true });
+
+  // cielo: avanza solo al volar a una sección; quieto, solo flota
+  var lastT = performance.now(), lastCam = 0, vel = 0, skip = false;
+  function render(now) {
+    var dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
+    var k = Math.min(1, (now - t0) / DUR);
+    if (k < 1) { var e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; cam = camFrom + (camTo - camFrom) * e; }
+    else cam = camTo;
+    vel = vel * .8 + ((cam - lastCam) / dt / .0045) * .2; lastCam = cam;
+    var flying = k < 1 || Math.abs(vel) > 5;
+    skip = flying ? false : !skip;
+    if (!skip) sky.draw(now / 1000, cam, vel, k < 1 ? [{ p: .16 + k * .6, last: true }] : []);
+    requestAnimationFrame(render);
+  }
+
+  var rz;
+  addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { if (sky) { sky.resize(); if (reduce) sky.draw(0, 0, 0, []); } }, 120);
   });
 
-  /* ================= lámparas ================= */
-  function rand(a, b) { return a + Math.random() * (b - a); }
-
-  function riser(count, opts) {
-    var balls = [], ptr = { x: 0, y: 0, on: false }, inited = false;
-    for (var i = 0; i < count; i++) balls.push({ x: 0, y: 0, r: 0 });
-    function spawn(b, w, h, first) {
-      var wide = w > 900;
-      b.x0 = wide && opts.right ? rand(.46, .98) : rand(.04, .96);
-      b.rb = (i_ = Math.random()) < .25 ? rand(.035, .06) : rand(.075, .15);
-      b.v = rand(14, 34) * (1.25 - b.rb * 2.4);
-      b.f = rand(.15, .35); b.ph = rand(0, 6.28); b.amp = rand(.01, .035);
-      b.tint = Math.random() < (opts.sage || 0) ? rand(.55, .9) : 0;
-      var s = Math.min(w, h) * (wide ? 1 : 1.25);
-      b.y = first ? rand(-.1, 1.05) * h : h + b.rb * s * 1.6 + rand(0, 80);
-    }
-    var i_;
-    function update(bs, t, dt, w, h) {
-      var s = Math.min(w, h) * (w > 900 ? 1 : 1.25);
-      if (!inited) { bs.forEach(function (b, i) { spawn(b, w, h, true); }); inited = true; }
-      for (var i = 0; i < bs.length; i++) {
-        var b = bs[i];
-        if (i === 0 && opts.pointer) {
-          var tx = ptr.on ? ptr.x : w * (w > 900 ? .8 : .7) + Math.sin(t * .4) * w * .04;
-          var ty = ptr.on ? ptr.y : h * (w > 900 ? .52 : .3) + Math.cos(t * .33) * h * .05;
-          if (!b.x0 && b.x0 !== 0) {} // nada
-          if (!b.ready) { b.x = tx; b.y = ty; b.ready = true; }
-          var k = 1 - Math.exp(-(dt || 0) * (ptr.on ? 5 : 1.2));
-          b.x += (tx - b.x) * k; b.y += (ty - b.y) * k;
-          b.r = s * (w > 900 ? .085 : .09) * (1 + .05 * Math.sin(t * 1.7));
-          b.tint = 0;
-          continue;
-        }
-        b.y -= b.v * (dt || 0);
-        b.x = b.x0 * w + Math.sin(t * b.f + b.ph) * b.amp * w * 3;
-        b.r = b.rb * s * (1 + .06 * Math.sin(t * 1.1 + b.ph));
-        if (b.y < -b.r * 1.6) spawn(b, w, h, false);
-      }
-    }
-    return { balls: balls, update: update, ptr: ptr };
-  }
-
-  if (window.ALBELamp) {
-    var heroCanvas = $('[data-lamp="hero"]');
-    var hero = riser(innerWidth > 900 ? 11 : 8, { pointer: true, right: true, sage: .12 });
-    var heroLamp = new ALBELamp(heroCanvas, hero);
-    var heroEl = $('.hero');
-    heroEl.addEventListener('pointermove', function (e) {
-      var r = heroCanvas.getBoundingClientRect();
-      hero.ptr.x = e.clientX - r.left; hero.ptr.y = e.clientY - r.top; hero.ptr.on = true;
-      heroLamp.redraw();
-    });
-    heroEl.addEventListener('pointerleave', function () { hero.ptr.on = false; });
-    heroEl.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') hero.ptr.on = false; });
-
-    var contact = riser(innerWidth > 900 ? 9 : 6, { sage: .2 });
-    new ALBELamp($('[data-lamp="contact"]'), contact);
-
-    // proceso: cinco etapas que se funden en una marca
-    var vessel = $('.process__vessel');
-    var labels = $$('.process__labels span');
-    var stages = $$('.stage');
-    var S = [[.26, .24], [.75, .2], [.2, .6], [.8, .58], [.5, .78]];
-    var tints = [0, .85, 0, .85, 0];
-    var state = { p: 0 };
-    var pBalls = [];
-    for (var i = 0; i < 6; i++) pBalls.push({ x: 0, y: 0, r: 0, tint: 0 });
-    function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    function pUpdate(bs, t, dt, w, h) {
-      var R = Math.min(w, h), cx = w * .5, cy = h * .47, sum = 0;
-      var active = Math.min(4, Math.floor(state.p));
-      for (var i = 0; i < 5; i++) {
-        var j = ease(Math.min(1, Math.max(0, (state.p - i - .45) / .5)));
-        sum += j;
-        var sx = S[i][0] * w + Math.sin(t * .6 + i * 1.7) * R * .025;
-        var sy = S[i][1] * h + Math.cos(t * .5 + i * 2.1) * R * .03;
-        var b = bs[i];
-        b.x = sx + (cx - sx) * j; b.y = sy + (cy - sy) * j;
-        var big = (i === active && j < .05) ? .115 : .085;
-        b.r = R * big * (1 - .8 * j) * (1 + .04 * Math.sin(t * 1.4 + i));
-        b.tint = tints[i];
-        var lab = labels[i];
-        if (lab) {
-          lab.style.transform = 'translate(' + b.x.toFixed(1) + 'px,' + (b.y + b.r + 16).toFixed(1) + 'px) translate(-50%,-50%)';
-          lab.classList.toggle('is-on', i === active && j < .05);
-          lab.style.opacity = Math.max(0, 1 - j * 2.2).toFixed(2);
-        }
-      }
-      var c = bs[5];
-      var cr = R * (.05 + .2 * Math.sqrt(sum / 5)) * (1 + .03 * Math.sin(t * 1.2));
-      c.x = cx; c.y = cy; c.r = cr; c.tint = 0;
-      vessel.style.setProperty('--cx', cx + 'px'); vessel.style.setProperty('--cy', cy + 'px'); vessel.style.setProperty('--cr', cr + 'px');
-      vessel.classList.toggle('is-complete', sum > 4.85);
-    }
-    var pLamp = new ALBELamp($('[data-lamp="process"]'), { balls: pBalls, update: pUpdate });
-
-    function measure() {
-      var anchor = innerHeight * (innerWidth > 900 ? .68 : .8), p = 0, act = -1;
-      for (var i = 0; i < stages.length; i++) {
-        var r = stages[i].getBoundingClientRect();
-        if (r.top < anchor) { act = i; p = i + Math.min(1, (anchor - r.top) / (r.height * .6)); }
-      }
-      state.p = Math.max(0, p);
-      stages.forEach(function (s, i) { s.classList.toggle('is-active', i === Math.max(0, act)); });
-      pLamp.redraw();
-    }
-    addEventListener('scroll', measure, { passive: true });
-    addEventListener('resize', measure);
-    measure();
-  }
-
-  /* ================= carrete del método (arrastrable) ================= */
-  var reel = $('.reel');
-  if (reel) {
-    var down = false, sx = 0, sl = 0, moved = false;
-    reel.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      down = true; moved = false; sx = e.clientX; sl = reel.scrollLeft;
-    });
-    addEventListener('pointermove', function (e) {
-      if (!down) return;
-      var dx = e.clientX - sx;
-      if (Math.abs(dx) > 5) { moved = true; reel.classList.add('is-dragging'); }
-      reel.scrollLeft = sl - dx;
-    });
-    addEventListener('pointerup', function () {
-      if (!down) return; down = false;
-      if (moved) {
-        var target = reel.scrollLeft; reel.classList.remove('is-dragging');
-        reel.scrollLeft = target;
-      }
-    });
-    var navBtns = $$('.reel-nav button');
-    function stepW() { var s = reel.querySelector('.step'); return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(reel).columnGap || 20) : 300; }
-    function syncNav() {
-      var max = reel.scrollWidth - reel.clientWidth - 4;
-      navBtns[0].disabled = reel.scrollLeft <= 4;
-      navBtns[1].disabled = reel.scrollLeft >= max;
-      root.classList.toggle('reel-fits', max <= 0);
-    }
-    navBtns.forEach(function (b) {
-      b.addEventListener('click', function () { reel.scrollBy({ left: stepW() * +b.dataset.dir, behavior: reduce ? 'auto' : 'smooth' }); });
-    });
-    reel.addEventListener('scroll', syncNav, { passive: true });
-    addEventListener('resize', syncNav); syncNav();
-    reel.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { reel.scrollBy({ left: 300, behavior: 'smooth' }); e.preventDefault(); }
-      if (e.key === 'ArrowLeft') { reel.scrollBy({ left: -300, behavior: 'smooth' }); e.preventDefault(); }
-    });
-  }
-
-  /* ================= apariciones ================= */
-  var rv = [
-    ['.base__line, .about .h2, .about__text p, .creds, .services .h2, .services__note, .process__head .h2, .process__head .lead, .process__close, .method .h2, .contact__title, .contact__alt, .contact .btn', 'rv--rise'],
-    ['.about__orb, .contact__crown', 'rv--inflate'],
-    ['.step', 'rv--drift']
-  ];
-  var obs = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); } });
-  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  rv.forEach(function (g) {
-    $$(g[0]).forEach(function (el, i) {
-      el.classList.add('rv', g[1]);
-      if (g[1] === 'rv--drift') el.style.transitionDelay = (i * .09) + 's';
-      obs.observe(el);
-    });
-  });
+  if ('scrollRestoration' in history && fly) history.scrollRestoration = 'manual';
+  var start = Math.max(0, indexOf(location.hash.slice(1)));
+  show(start, { instant: true });
+  if (!fly && start > 0) addEventListener('load', function () { scrollTo(0, views[start].el.offsetTop - (top.offsetHeight || 0)); });
+  if (sky) { if (reduce) sky.draw(0, 0, 0, []); else requestAnimationFrame(render); }
 
   /* ================= burbuja de WhatsApp ================= */
   var fl = $('.wa-float');
-  setTimeout(function () { fl.classList.add('is-in'); }, introOn ? 2600 : 900);
-  setTimeout(function () { fl.classList.add('show-tip'); setTimeout(function () { fl.classList.remove('show-tip'); }, 4200); }, introOn ? 7000 : 5000);
+  setTimeout(function () { fl.classList.add('is-in'); }, introOn ? 1700 : 700);
+  setTimeout(function () { fl.classList.add('show-tip'); setTimeout(function () { fl.classList.remove('show-tip'); }, 4200); }, introOn ? 6000 : 5000);
 
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
 })();

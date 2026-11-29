@@ -1,11 +1,11 @@
 ---
-name: ALBE · La lámpara de ideas
+name: ALBE · Vuelo sobre nubes rosadas
 ---
 
 # Design
 
 ## World
-A lava lamp of ideas. Glossy pink bubbles rise, touch and fuse into one brand. Ivory lamp-light grounds, charcoal lamp base/cap bands, wax bubbles rendered live (WebGL metaballs, `js/lamp.js`). Hand-drawn crown and four-point sparkle are the only line ornaments. Organic blob contours; no cards, no pills.
+A flight over a pink cloud sea, seen from the nose of a plane (the plane never shows). The home is a map of the sky: the brand, the WhatsApp bubble button and five small title clouds (one per section). Choosing a cloud (or a nav/rail link) flies forward in ~0.5 s: a big canvas cloud parts while the panel blooms from the chosen cloud. Each section panel has 'Volver al cielo' and 'Siguiente'; hash routing keeps the browser back button working. Standing still hovers with a gentle bob. Live canvas sky (`js/sky.js`): rosa malva zenith, glow horizon, perspective deck of soft pink puffs, high side clouds and glossy brand bubbles. Hand-drawn crown and four-point sparkle are the only line ornaments.
 
 ## Color
 | Token | Hex | Role |
@@ -26,14 +26,13 @@ Strategy: committed. Rhythm of fields: ivory hero → charcoal base → ivory �
 - Emphasis: never colored italic; use the malva brush underline (`em` inside `.base__line`, `.contact__title`, or `.swoosh`).
 
 ## Components
-- **Bubble button** (`.btn--wax`): malva radial gloss, organic radius that morphs on hover. `.btn--ink` charcoal variant for pink fields.
-- **Nav bloom**: links and ES/EN show a rosa suave blob that blooms from 0.1 scale.
-- **Wax panel** (`.svc__body`, `.step`): glossy organic blob with slow `wax` radius morph (14–16 s).
-- **Process vessel**: sticky lamp; five stage bubbles join a central bubble as the visitor reads; crown + sparkle + "Tu marca, completa." on completion.
-- **WhatsApp bubble** (`.wa-float`): fixed bottom-right, glossy malva, slow bob, tip bubble.
+- **Cloud panel** (`.cloud`): marfil-to-rosa vertical gradient, organic radius, puffy crest from layered `closest-side` radial gradients (`::before`), soft malva shadow below. Variants: `--quote`, `--about`, `--wide`, `--contact`.
+- **Flight rail** (`.rail`): fixed right edge; track + fill, glossy bubble marker with spinning sparkle, one dot per stop (links). Active label always on desktop; on touch it appears for 1.7 s when the section changes.
+- **Pick bubbles** (`.orb` + `.pick__item`): services and the five stages; tapping a bubble crossfades its detail. Pressed state = wax gloss.
+- **Bubble button** (`.btn--wax`, `.btn--ink`), **nav bloom**, **WhatsApp bubble** (`.wa-float`): unchanged from the lamp era.
 
 ## Motion
-Exponential ease-out `cubic-bezier(.16,1,.3,1)`. Bubbles rise slowly; merges are viscous. Reveals: headings rise with blur, orbs inflate, method steps drift in staggered. Language switch fades content. Intro only on first home entry per session. `prefers-reduced-motion` stops loops and renders lamps static.
+Views swap with CSS classes (`is-in` blooms from scale .62 + blur with .16 s delay; `is-out` scales to 1.4 and fades in .3 s); the sky camera advances 5.5 units over 520 ms with a parting cloud. Panel children rise staggered. Escape returns to the map. Intro ≈1.2 s, first home entry per session. `prefers-reduced-motion`: no `fly` class, sections in normal flow, static sky.
 
 ## Spacing
 Gutter `clamp(16px, 5vw, 72px)`, max width 1280px, section padding ~`clamp(5rem, 10vw, 8rem)`. Touch targets ≥48px.

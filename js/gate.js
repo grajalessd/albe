@@ -6,6 +6,8 @@
     var lang = localStorage.getItem('albe-lang');
     if (lang === 'en') d.setAttribute('lang', 'en');
   } catch (e) {}
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!rm) d.classList.add('fly');
   try {
     var seen = sessionStorage.getItem('albe-intro');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
