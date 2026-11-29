@@ -515,14 +515,13 @@ html.at-home .top__brand { opacity: 0; visibility: hidden; transform: translateY
 .wa-float { transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s; }
 html.fly.in-view .wa-float { opacity: 0; visibility: hidden; transform: translateY(24px) scale(.7); transition: opacity .3s, transform .4s var(--ease), visibility 0s linear .4s; }
 .foot__wa {
-  margin-left: auto; width: 48px; height: 48px; min-height: 48px; justify-content: center; border-radius: 50%; flex: none; color: var(--carbon);
+  width: 48px; height: 48px; min-height: 48px; justify-content: center; border-radius: 50%; flex: none; color: var(--carbon);
   background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.95) 0 9%, rgba(255,255,255,0) 32%), radial-gradient(circle at 50% 55%, #F1C6D4 0 40%, var(--malva) 80%, #C77A96 100%);
-  box-shadow: 0 8px 16px -8px rgba(140,70,100,.7); transition: transform .5s var(--ease) !important;
+  box-shadow: 0 8px 16px -8px rgba(140,70,100,.7);
 }
 .view__foot .foot__wa { padding: 0; }
 .foot__wa svg { width: 24px; height: 24px; }
-.foot__wa:hover { transform: scale(1.08) rotate(-4deg); }
-.view__foot .foot__wa + .next { margin-left: 0; }
+.view__foot .foot__wa svg { transform: none !important; transition: none; }
 
 /* Instagram en la barra de arriba */
 .top__ig { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: transform .5s var(--ease), background-color .4s; }

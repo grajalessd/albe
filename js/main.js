@@ -156,8 +156,8 @@
     var foot = document.createElement('div'); foot.className = 'view__foot'; foot.setAttribute('data-r', '');
     var html = '<button class="back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Volver</span></button>';
     var nx = views[i + 1];
-    if (nx) html += '<a class="foot__wa" data-wa="float" href="https://wa.me/573147858191" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-i18n-aria="wa.aria"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>';
     if (nx) html += '<a class="next" href="#' + nx.id + '"><span><span class="next__w"><span data-i18n="next">Siguiente</span>: </span><b data-i18n="' + NAMES[nx.id] + '">' + ES_NAMES[nx.id] + '</b></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
+    if (nx) html += '<a class="foot__wa" data-wa="float" href="https://wa.me/573147858191" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-i18n-aria="wa.aria"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>';
     foot.innerHTML = html;
     v.panel.appendChild(foot);
     var h = $('h2', v.panel); if (h) h.setAttribute('tabindex', '-1');
