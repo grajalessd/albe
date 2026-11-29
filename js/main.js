@@ -31,10 +31,10 @@
     'skip': 'Skip to content',
     'nav.about': 'About me', 'nav.services': 'Services', 'nav.process': 'Process', 'nav.contact': 'Contact',
     'menu.open': 'Open menu',
-    'rail.label': 'Your journey', 'map.label': 'Sections', 'map.hint': 'Where would you like to start?', 'map.1': 'Who’s behind your brand', 'map.2': 'What I can do for your brand', 'map.3': 'The five stages of your brand', 'map.4': 'Meetings, progress and delivery', 'map.5': 'Message me on WhatsApp', 'back': 'Back', 'about.alt': 'Albe, social communicator and creator of ALBE', 'next': 'Next', 'rail.home': 'Home', 'rail.manifest': 'The idea', 'rail.method': 'How we work',
+    'rail.label': 'Your journey', 'map.label': 'Sections', 'map.hint': 'Where would you like to start?', 'map.1': 'Who’s behind your brand', 'map.2': 'What I can do for your brand', 'map.3': 'The five stages of your brand', 'map.4': 'Meetings, progress and delivery', 'map.5': 'Message me on WhatsApp', 'back': 'Back', 'ig.aria': 'Albe on Instagram', 'wa.aria': 'Message me on WhatsApp', 'about.alt': 'Albe, social communicator and creator of ALBE', 'next': 'Next', 'rail.home': 'Home', 'rail.manifest': 'The idea', 'rail.method': 'How we work',
     'hero.title': 'Brands with personality, from the first idea to a full&nbsp;identity.',
     'hero.cta': 'Tell me about your brand',
-    'manifest': 'A pretty logo is not enough. First I understand what your brand needs to <em>say</em>; then I give it&nbsp;shape.',
+    'manifest': 'A brand doesn’t start with the logo. First I understand what yours needs to <em>say</em>; then I give it&nbsp;shape.',
     'about.title': 'I’m Albe.',
     'about.p1': 'Social communicator and journalist, with a diploma in Strategic Communication and experience in social media and brand communication.',
     'about.p3': 'My work starts before design. First I understand what your brand needs to communicate; then I find the way to say it and to show it.',
@@ -43,7 +43,7 @@
     'services.title': 'What I do for your brand',
     'svc.1.for': 'For brands about to be born.',
     'svc.1.text': 'I build their strategic, conceptual, verbal and visual foundations so they go out into the world with a solid, coherent identity.',
-    'svc.2.for': 'For existing brands that have outgrown their image.',
+    'svc.2.for': 'For existing brands that are ready to grow.',
     'svc.2.text': 'I renew their identity, strengthen their communication and prepare them for what comes next, without losing what already makes them recognizable.',
     'svc.3.name': 'Visual identity',
     'svc.3.for': 'So your brand is recognized at first sight.',
@@ -156,6 +156,7 @@
     var foot = document.createElement('div'); foot.className = 'view__foot'; foot.setAttribute('data-r', '');
     var html = '<button class="back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Volver</span></button>';
     var nx = views[i + 1];
+    if (nx) html += '<a class="foot__wa" data-wa="float" href="https://wa.me/573147858191" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-i18n-aria="wa.aria"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>';
     if (nx) html += '<a class="next" href="#' + nx.id + '"><span><span class="next__w"><span data-i18n="next">Siguiente</span>: </span><b data-i18n="' + NAMES[nx.id] + '">' + ES_NAMES[nx.id] + '</b></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
     foot.innerHTML = html;
     v.panel.appendChild(foot);
