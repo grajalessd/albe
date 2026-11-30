@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..800,0..100,0..1&family=Poppins:wght@300;400;500;600&display=swap">
-  <link rel="preload" as="image" href="img/albe-wordmark-light.webp">
+  <link rel="preload" as="image" href="img/albe-logo.webp">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/gate.js"></script>
   <script src="js/bubbles.js" defer></script>
@@ -37,14 +37,14 @@
 
   <div class="intro" aria-hidden="true">
     <div class="intro__bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <img class="intro__logo" src="img/albe-wordmark-light.webp" alt="" width="900" height="522">
+    <img class="intro__logo" src="img/albe-logo.webp" alt="" width="900" height="516">
   </div>
 
   <a class="skip" href="#servicios" data-i18n="skip">Saltar al contenido</a>
 
   <header class="top">
     <a class="top__brand" href="#inicio" aria-label="ALBE, inicio" data-i18n-aria="brand.aria">
-      <img src="img/albe-wordmark-light.webp" alt="" width="900" height="522">
+      <img src="img/albe-logo.webp" alt="" width="900" height="516">
     </a>
     <nav class="top__nav" aria-label="Principal" data-i18n-aria="nav.label">
       <a href="#servicios" data-i18n="nav.services">Servicios</a>
@@ -77,7 +77,7 @@
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <canvas class="hero__bubbles" aria-hidden="true"></canvas>
       <div class="hero__inner">
-        <h1 class="hero__brand"><img src="img/albe-wordmark-light.webp" alt="ALBE" width="900" height="522" fetchpriority="high"></h1>
+        <h1 class="hero__brand"><img src="img/albe-logo.webp" alt="ALBE" width="900" height="516" fetchpriority="high"></h1>
         <p class="hero__title" id="hero-title" data-i18n="hero.title"><span class="ht__lead">Marcas con personalidad:</span> <span class="ht__idea">de la idea</span><svg class="ht__arrow" aria-hidden="true"><use href="#i-swoop"/></svg> <span class="ht__id">a la <em>identidad</em>.</span></p>
         <div class="hero__actions">
           <a class="btn btn--light" data-wa="hero" href="https://wa.me/573147858191" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta">Cuéntame de tu marca</span></a>
@@ -176,6 +176,7 @@
         <div class="process__head">
           <h2 class="h2" id="process-title" data-r data-i18n="process.title">Cinco etapas, una sola marca.</h2>
           <p class="process__lede" data-r data-i18n="process.lede">Cada etapa construye sobre la anterior. La idea crece hasta convertirse en una marca completa.</p>
+          <p class="process__hint" data-r data-i18n="process.hint">Toca cada término para ver qué significa.</p>
         </div>
         <div class="process__body">
           <div class="orb" aria-hidden="true">
@@ -191,31 +192,78 @@
               <span class="stage__n">01</span>
               <h3 class="stage__t" data-i18n="st.1.short">Estrategia</h3>
               <p class="stage__p" data-i18n="st.1.text">Las bases de todo: quién es tu marca, por qué existe y cómo quiere ser percibida.</p>
-              <p class="stage__list" data-i18n="st.1.list">Manifiesto · Propósito · Valores · Misión · Visión · Público objetivo · Personalidad · Posicionamiento</p>
+              <div class="terms">
+            <ul class="terms__list" role="list">
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.1">Manifiesto</span></button><span class="term__d" hidden data-i18n="t.1.1.d">La declaración que resume en qué cree tu marca y por qué hace lo que hace.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.2">Propósito</span></button><span class="term__d" hidden data-i18n="t.1.2.d">La razón de ser de tu marca, más allá de vender.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.3">Valores</span></button><span class="term__d" hidden data-i18n="t.1.3.d">Los principios que guían cada decisión y cada mensaje de tu marca.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.4">Misión</span></button><span class="term__d" hidden data-i18n="t.1.4.d">Lo que tu marca hace hoy, para quién lo hace y cómo.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.5">Visión</span></button><span class="term__d" hidden data-i18n="t.1.5.d">Hacia dónde quiere llegar tu marca en los próximos años.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.6">Público objetivo</span></button><span class="term__d" hidden data-i18n="t.1.6.d">Las personas a quienes le hablas y que quieres conquistar.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.7">Personalidad</span></button><span class="term__d" hidden data-i18n="t.1.7.d">Los rasgos humanos de tu marca: cómo sería si fuera una persona.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-1"><span data-i18n="t.1.8">Posicionamiento</span></button><span class="term__d" hidden data-i18n="t.1.8.d">El lugar que quieres ocupar en la mente de tus clientes frente a tu competencia.</span></li>
+            </ul>
+            <div class="terms__def" id="def-1" aria-live="polite"><div><p></p></div></div>
+          </div>
             </li>
             <li class="stage" data-stage="1">
               <span class="stage__n">02</span>
               <h3 class="stage__t" data-i18n="st.2.short">Voz</h3>
               <p class="stage__p" data-i18n="st.2.text">Cómo habla tu marca, cómo se relaciona y cómo se comunica en cada canal.</p>
-              <p class="stage__list" data-i18n="st.2.list">Slogan · Mensajes clave · Voz de marca · Tono de comunicación · Lineamientos de comunicación</p>
+              <div class="terms">
+            <ul class="terms__list" role="list">
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-2"><span data-i18n="t.2.1">Slogan</span></button><span class="term__d" hidden data-i18n="t.2.1.d">Una frase corta y fácil de recordar que acompaña a tu marca.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-2"><span data-i18n="t.2.2">Mensajes clave</span></button><span class="term__d" hidden data-i18n="t.2.2.d">Las ideas esenciales que tu marca transmite siempre, en cualquier canal.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-2"><span data-i18n="t.2.3">Voz de marca</span></button><span class="term__d" hidden data-i18n="t.2.3.d">La forma única y constante en que tu marca se expresa.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-2"><span data-i18n="t.2.4">Tono de comunicación</span></button><span class="term__d" hidden data-i18n="t.2.4.d">Cómo se adapta esa voz según el canal, el momento y la persona.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-2"><span data-i18n="t.2.5">Lineamientos de comunicación</span></button><span class="term__d" hidden data-i18n="t.2.5.d">Las pautas para que todo lo que publiques suene a tu marca.</span></li>
+            </ul>
+            <div class="terms__def" id="def-2" aria-live="polite"><div><p></p></div></div>
+          </div>
             </li>
             <li class="stage" data-stage="2">
               <span class="stage__n">03</span>
               <h3 class="stage__t" data-i18n="st.3.short">Identidad visual</h3>
               <p class="stage__p" data-i18n="st.3.text">Una sola propuesta visual, nacida de la estrategia, que afinamos juntos con tus aprobaciones y correcciones.</p>
-              <p class="stage__list" data-i18n="st.3.list">Concepto creativo · Logotipo y sus versiones · Paleta cromática · Tipografías · Usos correctos · Mascota, si el concepto la pide</p>
+              <div class="terms">
+            <ul class="terms__list" role="list">
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-3"><span data-i18n="t.3.1">Concepto creativo</span></button><span class="term__d" hidden data-i18n="t.3.1.d">La idea central de la que nace toda la propuesta visual.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-3"><span data-i18n="t.3.2">Logotipo y sus versiones</span></button><span class="term__d" hidden data-i18n="t.3.2.d">El símbolo de tu marca y sus variantes para cada espacio y formato.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-3"><span data-i18n="t.3.3">Paleta cromática</span></button><span class="term__d" hidden data-i18n="t.3.3.d">Los colores que harán reconocible a tu marca y que la van a representar.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-3"><span data-i18n="t.3.4">Tipografías</span></button><span class="term__d" hidden data-i18n="t.3.4.d">Las letras que le dan carácter a cada texto de tu marca.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-3"><span data-i18n="t.3.5">Usos correctos</span></button><span class="term__d" hidden data-i18n="t.3.5.d">Cómo aplicar el logo y los elementos visuales para que tu marca siempre se vea bien.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-3"><span data-i18n="t.3.6">Mascota, si el concepto la pide</span></button><span class="term__d" hidden data-i18n="t.3.6.d">Un personaje que le da vida y cercanía a tu marca.</span></li>
+            </ul>
+            <div class="terms__def" id="def-3" aria-live="polite"><div><p></p></div></div>
+          </div>
             </li>
             <li class="stage" data-stage="3">
               <span class="stage__n">04</span>
               <h3 class="stage__t" data-i18n="st.4.short">Aplicaciones</h3>
               <p class="stage__p" data-i18n="st.4.text">Tu identidad en la vida real, para que veas tu marca donde la verán tus clientes.</p>
-              <p class="stage__list" data-i18n="st.4.list">Mockups · Feed de redes sociales · Dirección fotográfica</p>
+              <div class="terms">
+            <ul class="terms__list" role="list">
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-4"><span data-i18n="t.4.1">Mockups</span></button><span class="term__d" hidden data-i18n="t.4.1.d">Representación visual que muestra cómo se verá un diseño o producto en la vida real.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-4"><span data-i18n="t.4.2">Feed de redes sociales</span></button><span class="term__d" hidden data-i18n="t.4.2.d">Una muestra de cómo se verá el perfil de tu marca en redes.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-4"><span data-i18n="t.4.3">Dirección fotográfica</span></button><span class="term__d" hidden data-i18n="t.4.3.d">Las pautas de estilo, luz y color para que tus fotos hablen el mismo idioma.</span></li>
+            </ul>
+            <div class="terms__def" id="def-4" aria-live="polite"><div><p></p></div></div>
+          </div>
             </li>
             <li class="stage" data-stage="4">
               <span class="stage__n">05</span>
               <h3 class="stage__t" data-i18n="st.5.short">Manual de marca</h3>
               <p class="stage__p" data-i18n="st.5.text">Un manual que reúne todo lo estratégico, verbal y visual que construimos, listo para usar.</p>
-              <p class="stage__list" data-i18n="st.5.list">Manual en PDF · Archivos del logotipo · Códigos de color · Referencias tipográficas · Mockups</p>
+              <div class="terms">
+            <ul class="terms__list" role="list">
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-5"><span data-i18n="t.5.1">Manual en PDF</span></button><span class="term__d" hidden data-i18n="t.5.1.d">El documento que reúne toda tu marca y explica cómo usarla.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-5"><span data-i18n="t.5.2">Archivos del logotipo</span></button><span class="term__d" hidden data-i18n="t.5.2.d">Tu logo listo en todos los formatos, para imprimir y para redes.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-5"><span data-i18n="t.5.3">Códigos de color</span></button><span class="term__d" hidden data-i18n="t.5.3.d">Los valores exactos de cada color (HEX, RGB y CMYK) para que nunca varíen.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-5"><span data-i18n="t.5.4">Referencias tipográficas</span></button><span class="term__d" hidden data-i18n="t.5.4.d">Los nombres y estilos de las fuentes de tu marca, listos para usar.</span></li>
+              <li><button class="term" type="button" aria-expanded="false" aria-controls="def-5"><span data-i18n="t.5.5">Mockups</span></button><span class="term__d" hidden data-i18n="t.5.5.d">Imágenes de tu marca ya aplicada, listas para presentar y compartir.</span></li>
+            </ul>
+            <div class="terms__def" id="def-5" aria-live="polite"><div><p></p></div></div>
+          </div>
             </li>
           </ol>
         </div>
@@ -241,10 +289,26 @@
       <div class="wrap">
         <h2 class="h2 about__title" id="about-title" data-r data-i18n="about.title">Sobre mí</h2>
         <div class="about__grid">
-        <figure class="about__photo" data-r>
-          <img src="img/albe-photo.webp" srcset="img/albe-photo-480.webp 480w, img/albe-photo.webp 768w" sizes="(max-width: 860px) 80vw, 384px" width="768" height="1024" alt="Albe, comunicador social y creador de ALBE" data-i18n-alt="about.alt" loading="lazy" decoding="async">
+        <figure class="about__photo deck" data-r>
+          <button class="deck__stack" type="button" aria-label="Ver otra foto" data-i18n-aria="about.next">
+            <img class="deck__card" data-pos="0" src="img/albe-faceta-1.webp" srcset="img/albe-faceta-1-480.webp 480w, img/albe-faceta-1.webp 540w" sizes="(max-width: 860px) 80vw, 384px" width="540" height="720" alt="Albe sonriendo, con chaqueta clara" data-i18n-alt="about.alt1" loading="lazy" decoding="async">
+            <img class="deck__card" data-pos="1" src="img/albe-faceta-2.webp" srcset="img/albe-faceta-2-480.webp 480w, img/albe-faceta-2.webp 768w" sizes="(max-width: 860px) 80vw, 384px" width="768" height="1024" alt="Albe frente a un muro de ladrillo" data-i18n-alt="about.alt2" loading="lazy" decoding="async">
+            <img class="deck__card" data-pos="2" src="img/albe-faceta-3.webp" srcset="img/albe-faceta-3-480.webp 480w, img/albe-faceta-3.webp 768w" sizes="(max-width: 860px) 80vw, 384px" width="768" height="1024" alt="Albe junto al mar al atardecer" data-i18n-alt="about.alt3" loading="lazy" decoding="async">
+            <img class="deck__card" data-pos="3" src="img/albe-faceta-4.webp" srcset="img/albe-faceta-4-480.webp 480w, img/albe-faceta-4.webp 768w" sizes="(max-width: 860px) 80vw, 384px" width="768" height="1024" alt="Albe en un retrato al aire libre" data-i18n-alt="about.alt4" loading="lazy" decoding="async">
+          </button>
           <i class="about__bubble about__bubble--a" aria-hidden="true"></i>
           <i class="about__bubble about__bubble--b" aria-hidden="true"></i>
+          <div class="deck__nav">
+            <button class="deck__arrow" type="button" data-deck="prev" aria-label="Foto anterior" data-i18n-aria="about.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <ol class="deck__dots" role="list">
+            <li><button type="button" aria-label="Foto 1" data-i18n-aria="about.dot1" aria-current="true"></button></li>
+            <li><button type="button" aria-label="Foto 2" data-i18n-aria="about.dot2"></button></li>
+            <li><button type="button" aria-label="Foto 3" data-i18n-aria="about.dot3"></button></li>
+            <li><button type="button" aria-label="Foto 4" data-i18n-aria="about.dot4"></button></li>
+          </ol>
+            <button class="deck__arrow" type="button" data-deck="next" aria-label="Foto siguiente" data-i18n-aria="about.nextBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <p class="deck__hint" data-i18n="about.hint">Desliza o toca la foto</p>
         </figure>
         <div class="about__text">
           <h3 class="about__name" data-r data-i18n="about.name">Soy Albe.</h3>
@@ -284,7 +348,7 @@
 
   <footer class="foot">
     <div class="wrap">
-      <img class="foot__mark" src="img/albe-wordmark-light.webp" alt="ALBE" width="900" height="522" loading="lazy">
+      <img class="foot__mark" src="img/albe-logo.webp" alt="ALBE" width="900" height="516" loading="lazy">
       <div class="foot__row">
         <p><span data-i18n="foot.line">Branding, identidad visual y comunicación de marca.</span> © <span data-year>2026</span> ALBE</p>
         <a class="foot__up" href="#inicio"><span data-i18n="foot.up">Volver arriba</span><svg aria-hidden="true"><use href="#i-up"/></svg></a>

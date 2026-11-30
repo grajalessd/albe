@@ -61,21 +61,50 @@
     'process.lede': 'Each stage builds on the one before. The idea grows until it becomes a complete brand.',
     'st.1.short': 'Strategy', 'st.2.short': 'Voice', 'st.3.short': 'Visual identity', 'st.4.short': 'Applications', 'st.5.short': 'Brand guidelines',
     'st.1.text': 'The foundation of everything: who your brand is, why it exists and how it wants to be perceived.',
-    'st.1.list': 'Manifesto · Purpose · Values · Mission · Vision · Target audience · Personality · Positioning',
     'st.2.text': 'How your brand speaks, builds relationships and communicates on every channel.',
-    'st.2.list': 'Slogan · Key messages · Brand voice · Tone of communication · Communication guidelines',
     'st.3.text': 'One visual proposal, grounded in strategy, that we refine together through your approvals and corrections.',
-    'st.3.list': 'Creative concept · Logo and its versions · Color palette · Typography · Correct usage · Mascot, if the concept calls for one',
     'st.4.text': 'Your identity in real life, so you can see your brand where your customers will see it.',
-    'st.4.list': 'Mockups · Social media feed · Photography direction',
     'st.5.text': 'A manual that gathers everything strategic, verbal and visual we built, ready to use.',
-    'st.5.list': 'PDF manual · Logo files · Color codes · Typography references · Mockups',
     'method.title': 'How we work together',
     'm.1.t': 'We get to know each other', 'm.1.s': 'You tell me about your business and what you’re looking for.',
     'm.2.t': 'I present the idea', 'm.2.s': 'Concept and creative direction, to adjust together.',
     'm.3.t': 'Creative development', 'm.3.p': 'I work from what you approved and from your feedback.',
     'm.4.t': 'I share progress', 'm.4.s': 'You see your brand evolve while we build it.',
     'm.5.t': 'Final delivery', 'm.5.s': 'You receive all the materials of the service you chose.',
+    't.1.1': 'Manifesto', 't.1.1.d': 'The statement that sums up what your brand believes in and why it does what it does.',
+    't.1.2': 'Purpose', 't.1.2.d': 'Your brand’s reason to exist, beyond selling.',
+    't.1.3': 'Values', 't.1.3.d': 'The principles behind every decision and every message of your brand.',
+    't.1.4': 'Mission', 't.1.4.d': 'What your brand does today, who it does it for and how.',
+    't.1.5': 'Vision', 't.1.5.d': 'Where your brand wants to be in the years ahead.',
+    't.1.6': 'Target audience', 't.1.6.d': 'The people you speak to and want to win over.',
+    't.1.7': 'Personality', 't.1.7.d': 'Your brand’s human traits: who it would be if it were a person.',
+    't.1.8': 'Positioning', 't.1.8.d': 'The place you want to hold in your customers’ minds, compared to your competitors.',
+    't.2.1': 'Slogan', 't.2.1.d': 'A short, memorable line that goes with your brand.',
+    't.2.2': 'Key messages', 't.2.2.d': 'The essential ideas your brand always conveys, on any channel.',
+    't.2.3': 'Brand voice', 't.2.3.d': 'The unique, consistent way your brand expresses itself.',
+    't.2.4': 'Tone of communication', 't.2.4.d': 'How that voice adapts to each channel, moment and person.',
+    't.2.5': 'Communication guidelines', 't.2.5.d': 'The guidelines that make everything you publish sound like your brand.',
+    't.3.1': 'Creative concept', 't.3.1.d': 'The central idea the whole visual proposal grows from.',
+    't.3.2': 'Logo and its versions', 't.3.2.d': 'Your brand’s symbol and its variations for every space and format.',
+    't.3.3': 'Color palette', 't.3.3.d': 'The colors that make your brand recognizable and represent it.',
+    't.3.4': 'Typography', 't.3.4.d': 'The typefaces that give character to every text of your brand.',
+    't.3.5': 'Correct usage', 't.3.5.d': 'How to apply the logo and visual elements so your brand always looks right.',
+    't.3.6': 'Mascot, if the concept calls for one', 't.3.6.d': 'A character that brings your brand to life and closer to people.',
+    't.4.1': 'Mockups', 't.4.1.d': 'A visual representation that shows how a design or product will look in real life.',
+    't.4.2': 'Social media feed', 't.4.2.d': 'A preview of how your brand’s profile will look on social media.',
+    't.4.3': 'Photography direction', 't.4.3.d': 'Guidelines on style, light and color so your photos speak the same language.',
+    't.5.1': 'PDF manual', 't.5.1.d': 'The document that gathers your whole brand and explains how to use it.',
+    't.5.2': 'Logo files', 't.5.2.d': 'Your logo ready in every format, for print and for social media.',
+    't.5.3': 'Color codes', 't.5.3.d': 'The exact values of each color (HEX, RGB and CMYK), so they never change.',
+    't.5.4': 'Typography references', 't.5.4.d': 'The names and styles of your brand’s typefaces, ready to use.',
+    't.5.5': 'Mockups', 't.5.5.d': 'Images of your brand already applied, ready to present and share.',
+    'process.hint': 'Tap any term to see what it means.',
+    'about.alt1': 'Albe smiling, in a light jacket', 'about.dot1': 'Photo 1',
+    'about.alt2': 'Albe against a brick wall', 'about.dot2': 'Photo 2',
+    'about.alt3': 'Albe by the sea at sunset', 'about.dot3': 'Photo 3',
+    'about.alt4': 'Albe in an outdoor portrait', 'about.dot4': 'Photo 4',
+    'about.next': 'See another photo',
+    'about.prev': 'Previous photo', 'about.nextBtn': 'Next photo', 'about.hint': 'Swipe or tap the photo',
     'about.title': 'About me', 'about.name': 'I’m Albe.',
     'about.lead': 'Social communicator and journalist, trained in strategic communication.',
     'about.bio': 'I build brands from what they need to say, not only from how they look. You work directly with me, from the first meeting to the final delivery.',
@@ -106,6 +135,7 @@
       el.setAttribute('alt', lang === 'en' && EN[el.dataset.i18nAlt] ? EN[el.dataset.i18nAlt] : el.dataset.esAlt);
     });
     $$('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(WA_MSG[lang][a.dataset.wa] || WA_MSG[lang].contact); });
+    document.dispatchEvent(new Event('albe:lang'));
     document.title = META[lang].title;
     var md = $('meta[name="description"]'); if (md) md.setAttribute('content', META[lang].desc);
     var tg = $('[data-lang-toggle]');
@@ -328,4 +358,106 @@
   } else ready();
 
   var yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
+  /* ---------- etapas: términos que se explican al tocarlos ---------- */
+  $$('.terms').forEach(function (box) {
+    var def = $('.terms__def', box), p = $('p', def), cur = null, t;
+    function show(btn) {
+      $$('.term', box).forEach(function (b) { b.setAttribute('aria-expanded', b === btn ? 'true' : 'false'); });
+      cur = btn;
+      clearTimeout(t);
+      if (!btn) { def.classList.remove('is-open'); return; }
+      var txt = btn.parentNode.querySelector('.term__d').innerHTML;
+      if (!def.classList.contains('is-open')) { p.innerHTML = txt; def.classList.add('is-open'); return; }
+      p.classList.add('is-fading');
+      t = setTimeout(function () { p.innerHTML = txt; p.classList.remove('is-fading'); }, reduce ? 0 : 260);
+    }
+    $$('.term', box).forEach(function (b) { b.addEventListener('click', function () { show(cur === b ? null : b); }); });
+    document.addEventListener('albe:lang', function () { if (cur) p.innerHTML = cur.parentNode.querySelector('.term__d').innerHTML; });
+  });
+
+  /* ---------- sobre mí: fotos en pila (toque, flechas y arrastre) ---------- */
+  var deck = $('.deck');
+  if (deck) {
+    var stack = $('.deck__stack', deck), cards = $$('.deck__card', deck), dbtn = $$('.deck__dots button', deck);
+    var N = cards.length, front = 0, auto = null, touched = false, LEAVE = reduce ? 0 : 700;
+    function place() {
+      cards.forEach(function (c, i) { c.dataset.pos = (i - front + N) % N; });
+      dbtn.forEach(function (b, i) { if (i === front) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }
+    function stopAuto() { touched = true; clearInterval(auto); auto = null; deck.classList.remove('is-teasing'); }
+    // siguiente: la de adelante sale hacia la izquierda mientras las de atrás avanzan, todo a la vez
+    function next(fromDrag) {
+      var old = cards[front];
+      old.classList.add('is-leaving');
+      if (fromDrag) old.style.transform = '';
+      front = (front + 1) % N; place();
+      clearTimeout(old._t); old._t = setTimeout(function () { old.classList.remove('is-leaving'); }, LEAVE);
+    }
+    // anterior: la última vuelve al frente entrando desde la izquierda
+    function prev() {
+      var c = cards[(front - 1 + N) % N];
+      c.classList.remove('is-leaving');
+      c.classList.add('is-entering'); c.offsetWidth;
+      front = (front - 1 + N) % N; place();
+      requestAnimationFrame(function () { c.classList.remove('is-entering'); });
+    }
+    function go(i) { if (i === front) return; if (i === (front + 1) % N) return next(); if (i === (front - 1 + N) % N) return prev(); front = i; place(); }
+
+    // arrastre con dedo o mouse, limitado para no invadir el texto
+    var x0 = 0, y0 = 0, dx = 0, drag = false, down = false, moved = false;
+    stack.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      stopAuto(); down = true; drag = false; moved = false; x0 = e.clientX; y0 = e.clientY; dx = 0;
+    });
+    stack.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var mx = e.clientX - x0, my = e.clientY - y0;
+      if (!drag) {
+        if (Math.abs(mx) < 8) return;
+        if (Math.abs(my) > Math.abs(mx)) { down = false; return; }
+        drag = true; moved = true; deck.classList.add('is-dragging');
+        try { stack.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      var w = stack.offsetWidth;
+      // a la izquierda se mueve libre; hacia el texto (derecha) se frena con resistencia
+      dx = mx < 0 ? Math.max(mx, -w * .55) : (w * .14) * (1 - Math.exp(-mx / (w * .3)));
+      cards[front].style.transform = 'translateX(' + dx + 'px) rotate(' + (dx * .025) + 'deg)';
+    });
+    function end() {
+      if (!down) return;
+      down = false;
+      if (!drag) return;
+      drag = false; deck.classList.remove('is-dragging');
+      var w = stack.offsetWidth;
+      if (dx < -w * .18) next(true);
+      else if (dx > w * .08) { cards[front].style.transform = ''; prev(); }
+      else cards[front].style.transform = '';
+    }
+    stack.addEventListener('pointerup', end);
+    stack.addEventListener('pointercancel', end);
+    stack.addEventListener('click', function () { if (moved) { moved = false; return; } stopAuto(); next(); });
+    stack.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    stack.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); prev(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stopAuto(); next(); }
+    });
+    $('[data-deck="prev"]', deck).addEventListener('click', function () { stopAuto(); prev(); });
+    $('[data-deck="next"]', deck).addEventListener('click', function () { stopAuto(); next(); });
+    dbtn.forEach(function (b, i) { b.addEventListener('click', function () { stopAuto(); go(i); }); });
+    place();
+
+    // al aparecer: un pequeño empujón que enseña que se puede deslizar, y luego pasan solas hasta que la toquen
+    if (!reduce && 'IntersectionObserver' in window) {
+      var teased = false;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !touched) {
+            if (!teased) { teased = true; setTimeout(function () { if (!touched) deck.classList.add('is-teasing'); }, 600); setTimeout(function () { deck.classList.remove('is-teasing'); }, 3000); }
+            if (!auto) auto = setInterval(function () { next(); }, 4500);
+          } else if (!e.isIntersecting) { clearInterval(auto); auto = null; }
+        });
+      }, { threshold: .5 }).observe(deck);
+    }
+  }
+
 })();
