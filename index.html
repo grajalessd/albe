@@ -29,6 +29,7 @@
     <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></g></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4.5 7.5 7.5 5.6 7.5-5.6"/></g></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-swoop" viewBox="0 0 120 40"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="swoop__line" d="M4 26C26 6 52 4 74 16s30 14 40 6"/><path d="m104 13 10 9-12 4"/></g></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
 
@@ -40,7 +41,7 @@
     <img class="intro__logo" src="img/albe-wordmark.webp" alt="" width="900" height="522">
   </div>
 
-  <a class="skip" href="#sobre-mi" data-i18n="skip">Saltar al contenido</a>
+  <a class="skip" href="#servicios" data-i18n="skip">Saltar al contenido</a>
 
   <header class="top" id="top">
     <a class="top__brand" href="#inicio" aria-label="ALBE, inicio">
@@ -59,10 +60,10 @@
     <div class="rail__track" aria-hidden="true"><i class="rail__fill"></i><i class="rail__mark"><svg><use href="#i-spark"/></svg></i></div>
     <ol class="rail__stops" role="list">
       <li><a href="#inicio"><span data-i18n="rail.home">Inicio</span></a></li>
-      <li><a href="#sobre-mi"><span data-i18n="nav.about">Sobre mí</span></a></li>
       <li><a href="#servicios"><span data-i18n="nav.services">Servicios</span></a></li>
       <li><a href="#proceso"><span data-i18n="nav.process">Proceso</span></a></li>
       <li><a href="#juntos"><span data-i18n="rail.method">Cómo trabajamos</span></a></li>
+      <li><a href="#sobre-mi"><span data-i18n="nav.about">Sobre mí</span></a></li>
       <li><a href="#contacto"><span data-i18n="nav.contact">Contacto</span></a></li>
     </ol>
   </nav>
@@ -72,47 +73,24 @@
     <section class="st st--hero" id="inicio" aria-labelledby="hero-title">
       <div class="st__stage">
         <div class="hero">
-          <h1 class="hero__brand"><img src="img/albe-wordmark.webp" alt="ALBE" width="900" height="522" fetchpriority="high"></h1>
-          <p class="hero__title" id="hero-title" data-i18n="hero.title">Marcas con personalidad, de la idea a la&nbsp;identidad.</p>
-          <div class="hero__actions">
-            <a class="btn btn--cloud" data-wa="hero" href="https://wa.me/573147858191" target="_blank" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta">Cuéntame de tu marca</span><i class="btn__drop" aria-hidden="true"></i>
-            </a>
+          <div class="hero__intro">
+            <h1 class="hero__brand"><img src="img/albe-wordmark.webp" alt="ALBE" width="900" height="522" fetchpriority="high"></h1>
+            <p class="hero__title" id="hero-title" data-i18n="hero.title"><span class="ht__lead">Marcas con personalidad:</span> <span class="ht__idea">de la idea</span><svg class="ht__arrow" aria-hidden="true"><use href="#i-swoop"/></svg> <span class="ht__id">a la <em>identidad</em>.</span></p>
           </div>
           <nav class="map" aria-label="Secciones" data-i18n-aria="map.label">
             <p class="map__hint" data-i18n="map.hint">¿Por dónde quieres empezar?</p>
             <ul class="map__list" role="list">
-              <li><a class="mapc" href="#sobre-mi"><b data-i18n="nav.about">Sobre mí</b><span data-i18n="map.1">Quién está detrás de tu marca</span></a></li>
               <li><a class="mapc" href="#servicios"><b data-i18n="nav.services">Servicios</b><span data-i18n="map.2">Qué puedo hacer por tu marca</span></a></li>
               <li><a class="mapc" href="#proceso"><b data-i18n="nav.process">Proceso</b><span data-i18n="map.3">Las cinco etapas de tu marca</span></a></li>
               <li><a class="mapc" href="#juntos"><b data-i18n="rail.method">Cómo trabajamos</b><span data-i18n="map.4">Reuniones, avances y entrega</span></a></li>
+              <li><a class="mapc" href="#sobre-mi"><b data-i18n="nav.about">Sobre mí</b><span data-i18n="map.1">Quién está detrás de tu marca</span></a></li>
               <li><a class="mapc" href="#contacto"><b data-i18n="nav.contact">Contacto</b><span data-i18n="map.5">Escríbeme por WhatsApp</span></a></li>
             </ul>
           </nav>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOBRE MÍ -->
-    <section class="st" id="sobre-mi" aria-labelledby="about-title">
-      <div class="st__stage">
-        <div class="view view--about">
-          <figure class="about__photo" data-r>
-            <img src="img/albe-photo.webp" srcset="img/albe-photo-520.webp 520w, img/albe-photo.webp 880w" sizes="(max-width: 900px) 62vw, 30vw" width="880" height="1100" alt="Albe, comunicador social y creador de ALBE" data-i18n-alt="about.alt" loading="lazy" decoding="async">
-            <svg class="about__crown" aria-hidden="true"><use href="#i-crown"/></svg>
-            <i class="about__bubble" aria-hidden="true"></i>
-          </figure>
-          <div class="about__text">
-            <h2 class="h2" id="about-title" data-r data-i18n="about.title">Soy Albe.</h2>
-            <p class="quote" data-r data-i18n="manifest">Una marca no empieza en el logo. Primero entiendo qué necesita <em>decir</em> la tuya; después le doy&nbsp;forma.</p>
-            <p class="lead" data-r data-i18n="about.p1">Comunicador social y periodista, con diplomado en Comunicación Estratégica y experiencia en redes sociales y comunicación de marca.</p>
-            <p class="body" data-r data-i18n="about.p3">Mi trabajo empieza antes del diseño. Primero entiendo qué necesita comunicar tu marca; luego encuentro la manera de decirlo y de que se vea.</p>
-            <ul class="creds" data-r aria-label="Formación" data-i18n-aria="about.credsLabel">
-              <li data-i18n="about.c1">Comunicación social</li>
-              <li data-i18n="about.c2">Periodismo</li>
-              <li data-i18n="about.c3">Comunicación estratégica</li>
-              <li data-i18n="about.c4">Redes sociales</li>
-            </ul>
+          <div class="hero__actions">
+            <a class="btn btn--cloud" data-wa="hero" href="https://wa.me/573147858191" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta">Cuéntame de tu marca</span><i class="btn__drop" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
       </div>
@@ -150,6 +128,7 @@
         <div class="view view--process">
           <h2 class="h2" id="process-title" data-r data-i18n="process.title">Cinco etapas, una sola marca.</h2>
           <div class="pick pick--line" data-pick>
+            <p class="pick__hint" data-r><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-i18n="process.hint">Toca cada etapa para ver qué incluye.</span></p>
             <div class="pick__row" role="group" aria-label="Etapas" data-i18n-aria="process.label">
               <button class="tab" type="button" aria-pressed="true" aria-controls="st-d" data-i="0" data-r><i aria-hidden="true"></i><span data-i18n="st.1.short">Estrategia</span></button>
               <button class="tab" type="button" aria-pressed="false" aria-controls="st-d" data-i="1" data-r><i aria-hidden="true"></i><span data-i18n="st.2.short">Voz</span></button>
@@ -163,6 +142,10 @@
               <div class="pick__item"><p class="pick__for" data-i18n="st.3.text">Una sola propuesta visual, nacida de la estrategia, que afinamos juntos con tus aprobaciones y correcciones.</p><p class="pick__list" data-i18n="st.3.list">Concepto creativo · Logotipo y sus versiones · Paleta cromática · Tipografías · Usos correctos · Mascota, si el concepto la pide</p></div>
               <div class="pick__item"><p class="pick__for" data-i18n="st.4.text">Tu identidad en la vida real, para que veas tu marca donde la verán tus clientes.</p><p class="pick__list" data-i18n="st.4.list">Mockups · Feed de redes sociales · Dirección fotográfica</p></div>
               <div class="pick__item"><p class="pick__for" data-i18n="st.5.text">Un manual que reúne todo lo estratégico, verbal y visual que construimos, listo para usar.</p><p class="pick__list" data-i18n="st.5.list">Manual en PDF · Archivos del logotipo · Códigos de color · Referencias tipográficas · Mockups</p></div>
+              <div class="stage-nav" data-stage-nav>
+                <span class="stage-nav__count"><span class="stage-nav__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i><i></i></span><span><span data-i18n="process.stage">Etapa</span> <b data-stage-n>1</b> <span data-i18n="process.of">de</span> 5</span></span>
+                <button type="button" data-stage-next><span data-i18n="process.nextStage">Ver la siguiente etapa</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              </div>
             </div>
           </div>
         </div>
@@ -181,6 +164,24 @@
             <li data-r><b>4</b><h3 data-i18n="m.4.t">Te muestro avances</h3><p data-i18n="m.4.s">Ves cómo evoluciona tu marca mientras la construimos.</p></li>
             <li data-r><b>5</b><h3 data-i18n="m.5.t">Entrega final</h3><p data-i18n="m.5.s">Recibes todos los materiales del servicio que elegiste.</p></li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="st" id="sobre-mi" aria-labelledby="about-title">
+      <div class="st__stage">
+        <div class="view view--about">
+          <figure class="about__photo" data-r>
+            <img src="img/albe-photo.webp" srcset="img/albe-photo-520.webp 520w, img/albe-photo.webp 880w" sizes="(max-width: 900px) 62vw, 30vw" width="880" height="1100" alt="Albe, comunicador social y creador de ALBE" data-i18n-alt="about.alt" loading="lazy" decoding="async">
+            <svg class="about__crown" aria-hidden="true"><use href="#i-crown"/></svg>
+            <i class="about__bubble" aria-hidden="true"></i>
+          </figure>
+          <div class="about__text">
+            <h2 class="h2" id="about-title" data-r data-i18n="about.title">Soy Albe.</h2>
+            <p class="quote" data-r data-i18n="manifest">Una marca no empieza en el logo. Primero entiendo qué necesita <em>decir</em> la tuya; después le doy&nbsp;forma.</p>
+            <p class="about__bio" data-r data-i18n="about.bio">Comunicador social y periodista, con formación en comunicación estratégica.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -205,6 +206,11 @@
       </div>
     </section>
   </main>
+
+  <nav class="pager" aria-label="Navegación entre apartados" data-i18n-aria="pager.label">
+    <button class="pager__back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Volver</span></button>
+    <a class="pager__next" href="#servicios"><span class="pager__lbl"><span class="next__w"><span data-i18n="next">Siguiente</span></span><b></b></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </nav>
 
   <a class="wa-float" data-wa="float" href="https://wa.me/573147858191" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-i18n-aria="float.aria">
     <span class="wa-float__bubble"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>

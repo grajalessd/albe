@@ -32,14 +32,12 @@
     'nav.about': 'About me', 'nav.services': 'Services', 'nav.process': 'Process', 'nav.contact': 'Contact',
     'menu.open': 'Open menu',
     'rail.label': 'Your journey', 'map.label': 'Sections', 'map.hint': 'Where would you like to start?', 'map.1': 'Who’s behind your brand', 'map.2': 'What I can do for your brand', 'map.3': 'The five stages of your brand', 'map.4': 'Meetings, progress and delivery', 'map.5': 'Message me on WhatsApp', 'back': 'Back', 'ig.aria': 'Albe on Instagram', 'wa.aria': 'Message me on WhatsApp', 'about.alt': 'Albe, social communicator and creator of ALBE', 'next': 'Next', 'rail.home': 'Home', 'rail.manifest': 'The idea', 'rail.method': 'How we work',
-    'hero.title': 'Brands with personality, from the first idea to a full&nbsp;identity.',
+    'hero.title': '<span class="ht__lead">Brands with personality:</span> <span class="ht__idea">from a first idea</span><svg class="ht__arrow" aria-hidden="true"><use href="#i-swoop"/></svg> <span class="ht__id">to a full <em>identity</em>.</span>',
+    'pager.label': 'Section navigation',
     'hero.cta': 'Tell me about your brand',
     'manifest': 'A brand doesn’t start with the logo. First I understand what yours needs to <em>say</em>; then I give it&nbsp;shape.',
     'about.title': 'I’m Albe.',
-    'about.p1': 'Social communicator and journalist, with a diploma in Strategic Communication and experience in social media and brand communication.',
-    'about.p3': 'My work starts before design. First I understand what your brand needs to communicate; then I find the way to say it and to show it.',
-    'about.credsLabel': 'Background',
-    'about.c1': 'Social communication', 'about.c2': 'Journalism', 'about.c3': 'Strategic communication', 'about.c4': 'Social media',
+    'about.bio': 'Social communicator and journalist, trained in strategic communication.',
     'services.title': 'What I do for your brand',
     'svc.1.for': 'For brands about to be born.',
     'svc.1.text': 'I build their strategic, conceptual, verbal and visual foundations so they go out into the world with a solid, coherent identity.',
@@ -54,7 +52,7 @@
     'services.note': 'Not sure which one you need? We’ll figure it out together.',
     'services.noteCta': 'Write to me',
     'process.title': 'Five stages, one brand.',
-    'process.label': 'Stages',
+    'process.label': 'Stages', 'process.hint': 'Tap each stage to see what it includes.', 'process.stage': 'Stage', 'process.of': 'of', 'process.nextStage': 'See the next stage', 'process.restart': 'Back to the first stage',
     'st.1.short': 'Strategy', 'st.2.short': 'Voice', 'st.3.short': 'Visual identity', 'st.4.short': 'Applications', 'st.5.short': 'Guidelines',
     'st.1.text': 'The foundation of everything: who your brand is, why it exists and how it wants to be perceived.',
     'st.1.list': 'Manifesto · Purpose · Values · Mission · Vision · Target audience · Personality · Positioning',
@@ -109,7 +107,7 @@
     if (reduce) { applyLang(); return; }
     document.body.classList.add('is-switching');
     setTimeout(function () {
-      applyLang();
+      applyLang(); refreshPager();
       requestAnimationFrame(function () { document.body.classList.remove('is-switching'); });
     }, 320);
   });
@@ -118,13 +116,23 @@
   /* ================= burbujas que se eligen (servicios y etapas) ================= */
   $$('[data-pick]').forEach(function (box) {
     var btns = $$('.tab', box), items = $$('.pick__item', box);
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var i = +b.dataset.i;
-        btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        items.forEach(function (it, j) { it.classList.toggle('is-on', j === i); });
-      });
-    });
+    var nav = $('[data-stage-nav]', box), cur = 0;
+    function pick(i) {
+      cur = i;
+      btns.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      items.forEach(function (it, j) { it.classList.toggle('is-on', j === i); });
+      if (!nav) return;
+      $$('.stage-nav__dots i', nav).forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
+      $('[data-stage-n]', nav).textContent = i + 1;
+      var nb = $('[data-stage-next] span', nav), last = i === btns.length - 1;
+      nb.dataset.i18n = last ? 'process.restart' : 'process.nextStage';
+      nb.textContent = lang === 'en' ? EN[nb.dataset.i18n] : (last ? 'Volver a la primera etapa' : 'Ver la siguiente etapa');
+      nb.dataset.es = last ? 'Volver a la primera etapa' : 'Ver la siguiente etapa';
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.i); }); });
+    if (nav) $('[data-stage-next]', nav).addEventListener('click', function () { pick((cur + 1) % btns.length); });
+    // flechas del teclado: primero recorren las etapas; al llegar al borde, cambian de apartado
+    if (nav) box.step = function (d) { var to = cur + d; if (to < 0 || to >= btns.length) return false; pick(to); return true; };
   });
 
   /* ================= intro ================= */
@@ -150,18 +158,19 @@
   var NAMES = { 'sobre-mi': 'nav.about', 'servicios': 'nav.services', 'proceso': 'nav.process', 'juntos': 'rail.method', 'contacto': 'nav.contact' };
   var ES_NAMES = { 'sobre-mi': 'Sobre mí', 'servicios': 'Servicios', 'proceso': 'Proceso', 'juntos': 'Cómo trabajamos', 'contacto': 'Contacto' };
 
-  // cada nube: contenido desplazable + pie con "volver al cielo" y "siguiente"
-  views.forEach(function (v, i) {
-    if (v.hero) return;
-    var foot = document.createElement('div'); foot.className = 'view__foot'; foot.setAttribute('data-r', '');
-    var html = '<button class="back" type="button" data-back><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="back">Volver</span></button>';
-    var nx = views[i + 1];
-    if (nx) html += '<a class="next" href="#' + nx.id + '"><span><span class="next__w"><span data-i18n="next">Siguiente</span>: </span><b data-i18n="' + NAMES[nx.id] + '">' + ES_NAMES[nx.id] + '</b></span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>';
-    if (nx) html += '<a class="foot__wa" data-wa="float" href="https://wa.me/573147858191" target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp" data-i18n-aria="wa.aria"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>';
-    foot.innerHTML = html;
-    v.panel.appendChild(foot);
-    var h = $('h2', v.panel); if (h) h.setAttribute('tabindex', '-1');
-  });
+  // barra fija de abajo: "Volver" y "Siguiente" en el mismo lugar en todos los apartados
+  var pager = $('.pager'), pNext = $('.pager__next', pager), pLbl = $('.pager__lbl', pNext);
+  views.forEach(function (v) { if (v.hero) return; var h = $('h2', v.panel); if (h) h.setAttribute('tabindex', '-1'); });
+  function refreshPager(swap) {
+    if (!pager || cur < 0) return;
+    var nx = views[cur + 1];
+    pager.classList.toggle('is-last', !nx);
+    if (!nx) return;
+    var put = function () { pNext.setAttribute('href', '#' + nx.id); $('b', pLbl).textContent = lang === 'en' ? EN[NAMES[nx.id]] : ES_NAMES[nx.id]; };
+    if (!swap || reduce) { put(); return; }
+    pLbl.classList.add('is-swap');
+    setTimeout(function () { put(); pLbl.classList.remove('is-swap'); }, 180);
+  }
   views.forEach(function (v) { $$('[data-r]', v.panel).forEach(function (el, n) { el.style.setProperty('--i', n); }); });
   applyLang();
   railLis.forEach(function (li, j) { li.style.setProperty('--at', (j / (railLis.length - 1)).toFixed(4)); });
@@ -169,9 +178,11 @@
   var cur = -1, cam = 0, camFrom = 0, camTo = 0, t0 = -1e9, DUR = 520;
   function indexOf(id) { for (var i = 0; i < views.length; i++) if (views[i].id === id) return i; return -1; }
   function mark(i) {
+    var swap = !root.classList.contains('at-home') && i > 0;
     rail.style.setProperty('--p', (i / (views.length - 1)).toFixed(4));
     root.classList.toggle('at-home', i === 0);
     root.classList.toggle('in-view', i > 0);
+    if (i > 0) refreshPager(swap);
     if (sky) sky.quiet = i > 0;
     railLis.forEach(function (li, n) { li.classList.toggle('is-here', n === i); li.classList.toggle('is-passed', n < i); });
     navLinks.forEach(function (a) { a.classList.toggle('is-here', a.getAttribute('href') === '#' + views[i].id); });
@@ -228,6 +239,16 @@
   addEventListener('popstate', function () { show(Math.max(0, indexOf(location.hash.slice(1)))); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && fly && cur > 0) show(0, { push: true });
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+      var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      var d = e.key === 'ArrowRight' ? 1 : -1;
+      var stages = fly && cur > 0 && $('[data-pick]', views[cur].panel);
+      if (stages && stages.step && stages.step(d)) { e.preventDefault(); return; }
+      var to = cur + d;
+      if (to < 0 || to >= views.length) return;
+      e.preventDefault();
+      show(to, { push: true });
+    }
   });
   if (!fly) addEventListener('scroll', function () {
     var n = 0;
