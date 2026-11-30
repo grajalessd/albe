@@ -1,38 +1,46 @@
 ---
-name: ALBE · Vuelo sobre nubes rosadas
+name: ALBE · Una idea que se expande
 ---
 
 # Design
 
 ## World
-A flight over a pink cloud sea, seen from the nose of a plane (the plane never shows). The home is a map of the sky: the brand, the WhatsApp bubble button and five small title clouds (one per section). Choosing a cloud (or a nav/rail link) flies forward in ~0.5 s: a big canvas cloud parts while the panel blooms from the chosen cloud. Each section panel has 'Volver al cielo' and 'Siguiente'; hash routing keeps the browser back button working. Standing still hovers with a gentle bob. Live canvas sky (`js/sky.js`): rosa malva zenith, glow horizon, perspective deck of soft pink puffs, high side clouds and glossy brand bubbles. Hand-drawn crown and four-point sparkle are the only line ornaments.
+Serious editorial portfolio read by scrolling. The brand bubble is the only living element: translucent glass bubbles drift in the hero (canvas, they move away from the pointer and pop on tap), a single bubble grows through the five process stages and is crowned at the manual, and a few fuller bubbles float behind the contact close. Hand-drawn crown and four-point spark are the only line ornaments. Replaced the "flight over pink clouds" world on 30-nov-2026 because the client found it childish.
 
 ## Color
 | Token | Hex | Role |
 |---|---|---|
-| `--marfil` | #F5EFE8 | Page ground, lamp glass |
-| `--suave` | #E9B9C8 | Committed field (services, contact), nav bloom |
-| `--malva` | #D88FA9 | Wax bubbles, primary button, brush underline. Never small text |
-| `--salvia` | #A6A38D | Second wax (≤20% of bubbles), method section field |
-| `--carbon` | #383338 | Text, lamp base bands, ink button |
-| `--carbon-soft` | #5B5259 | Secondary text on light grounds |
-| `--glow` | #FFF8F5 | Lamp light center |
+| `--carbon` | #383338 | Dominant ground: hero, ribbon, process, top bar |
+| `--carbon-deep` | #2C282C | Footer |
+| `--marfil` | #F5EFE8 | Reading fields (manifesto, about), text on dark, light button |
+| `--suave` | #E9B9C8 | Services field |
+| `--salvia` | #A6A38D | Method field |
+| `--malva` | #D88FA9 | Contact drench, brush underline, bubbles, active marks. Never small text |
+| `--malva-deep` | #B76D88 | Bubble shading, link underline, spark |
+| `--ink-2` | #4C444A | Secondary text on marfil/suave |
+| `--on-dark-2` | marfil 74% | Secondary text on carbón |
 
-Strategy: committed. Rhythm of fields: ivory hero → charcoal base → ivory → rosa suave → ivory vessel → salvia → rosa suave → charcoal footer. Wavy SVG edges between fields (lamp glass contour).
+Field rhythm: carbón hero → suave services (rounded top lip over the hero) → marfil short manifesto → carbón ribbon + process → salvia method → marfil about → malva contact → carbón-deep footer.
 
 ## Type
-- Display: Recoleta (brand), served with Fraunces `SOFT 100, WONK 0` as the free stand-in until Recoleta files are licensed and added as `@font-face` (the stack already lists "Recoleta" first). Weights 600–700, tracking −0.02 to −0.03em.
-- Text: Poppins 400/500/600, 1rem/1.68.
-- Emphasis: never colored italic; use the malva brush underline (`em` inside `.base__line`, `.contact__title`, or `.swoosh`).
+- Display: Recoleta (brand), served with Fraunces `SOFT 100, WONK 0` until Recoleta is licensed. h2 `clamp(2.5rem, 6.4vw, 5.6rem)` weight ~620, tracking −0.028em, line-height 1.02, `padding-block: .06em` so descenders never clip.
+- Text: Poppins 300–600, 1rem/1.65.
+- Emphasis: never colored italic; brush underline (`em` with a malva strip; marfil strip on the malva contact).
 
 ## Components
-- **Cloud panel** (`.cloud`): marfil-to-rosa vertical gradient, organic radius, puffy crest from layered `closest-side` radial gradients (`::before`), soft malva shadow below. Variants: `--quote`, `--about`, `--wide`, `--contact`.
-- **Flight rail** (`.rail`): fixed right edge; track + fill, glossy bubble marker with spinning sparkle, one dot per stop (links). Active label always on desktop; on touch it appears for 1.7 s when the section changes.
-- **Pick bubbles** (`.orb` + `.pick__item`): services and the five stages; tapping a bubble crossfades its detail. Pressed state = wax gloss.
-- **Bubble button** (`.btn--wax`, `.btn--ink`), **nav bloom**, **WhatsApp bubble** (`.wa-float`): unchanged from the lamp era.
+- **Top bar** (`.top`): transparent over hero, carbón 90% + blur once scrolled, hides on scroll down. Desktop links with malva underline for the active section; phone: burger → full-screen carbón menu revealed with a circular clip.
+- **Hero** (`.hero`): canvas bubbles (`js/bubbles.js`), centered light wordmark, promise "de la idea → a la identidad", light pill + outline pill.
+- **Manifesto** (`.manifest__text`): words light up with scroll.
+- **Services** (`.paths`): 2×2 blocks (1 column on phone), all closed at load. Tapping a block expands its glossy bubble (`clip-path` circle from the bubble) into a carbón panel with the description, a service-specific WhatsApp link and a close button.
+- **Ribbon** (`.ribbon`): slow marquee of deliverables with tiny glossy bubbles.
+- **Process** (`.orb` + `.stage`): sticky glass bubble scaling .42→.96 per stage, satellites appear, crown at stage 5. Phone: sticky strip at the top edge (top bar hides while reading it).
+- **Method** (`.steps`): five steps on a line that draws in; last node is the crown.
+- **About**: 3:4 photo (img/albe-photo*.webp, 768 px source, never upscaled), training line, bio, tone words with bubble bullets.
+- **Contact**: big title, carbón WhatsApp pill, Instagram, email with copy button, live Colombia time.
+- **WhatsApp bubble** (`.wa-float`): fixed bottom-right, hides when contact is on screen.
 
 ## Motion
-Views swap with CSS classes (`is-in` blooms from scale .62 + blur with .16 s delay; `is-out` scales to 1.4 and fades in .3 s); the sky camera advances 5.5 units over 520 ms with a parting cloud. Panel children rise staggered. Escape returns to the map. Intro ≈1.2 s, first home entry per session. `prefers-reduced-motion`: no `fly` class, sections in normal flow, static sky.
+Intro ≈1.3 s (wordmark + rising bubbles, first home visit per session). Hero sequence: wordmark, lead, "de la idea", arrow draws, "identidad", underline, buttons (~1.6 s). Sections rise 28 px with exponential ease-out. `prefers-reduced-motion`: everything static and visible, bubbles drawn once.
 
 ## Spacing
-Gutter `clamp(16px, 5vw, 72px)`, max width 1280px, section padding ~`clamp(5rem, 10vw, 8rem)`. Touch targets ≥48px.
+Gutter `clamp(16px, 5vw, 72px)`, max width 1240px, section padding `clamp(5.5rem, 12vw, 10rem)`. Touch targets ≥44px.
