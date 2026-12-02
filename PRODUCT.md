@@ -29,7 +29,7 @@ Process with the client: first meeting (discovery) → second meeting (concept a
 ## Capabilities and Constraints
 
 - Bilingual page: Spanish (default) and English, with an ES/EN switch.
-- Contact: WhatsApp +57 314 785 8191 (wa.me link; the WhatsApp username @albeiroclavijoc is not linkable), email albclavijo2714@gmail.com, Instagram @albeiroclavijoc (https://www.instagram.com/albeiroclavijoc/).
+- Contact: WhatsApp por usuario @albeiroclavijoc (wa.me/albeiroclavijoc; el número no se muestra en ningún lado), email albclavijo2714@gmail.com, Instagram @albeiroclavijoc (https://www.instagram.com/albeiroclavijoc/).
 - Floating WhatsApp bubble present on the whole page.
 - No projects section yet (no client brands exist). Structure must allow adding it later.
 

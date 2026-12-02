@@ -6,7 +6,7 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ================= idioma ================= */
-  var WA = '573147858191';
+  var WA = 'albeiroclavijoc';
   var WA_MSG = {
     es: {
       hero: 'Hola Albe, vi tu página y quiero contarte de mi marca.',
